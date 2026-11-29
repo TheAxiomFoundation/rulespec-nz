@@ -28,5 +28,5 @@ test = "pytest -q -p no:cacheprovider"
 lint = "ruff check src tests test_bindings.py"
 format-check = "ruff format --check src tests test_bindings.py"
 typecheck = "basedpyright"
-rust-test = "cargo test --manifest-path rulespec-nz/Cargo.toml --no-default-features"
+rust-test = "cargo test --manifest-path crates/rulespec-nz/Cargo.toml --no-default-features"
 quality = { depends-on = ["lint", "format-check", "typecheck", "test", "rust-test"] }

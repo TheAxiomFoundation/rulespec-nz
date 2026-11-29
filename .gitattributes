@@ -9,7 +9,7 @@
 *.pdf -diff -merge
 
 # Rust build artifacts
-rulespec-nz/target/** linguist-generated=true
+crates/rulespec-nz/target/** linguist-generated=true
 target/** linguist-generated=true
 
 # Generated coverage artifacts

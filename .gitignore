@@ -8,4 +8,4 @@ __pycache__/
 *.pyc
 *.pyd
 target/
-rulespec-nz/target/
+crates/rulespec-nz/target/

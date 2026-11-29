@@ -45,7 +45,7 @@ extend-exclude = [
   ".ruff_cache",
   ".venv",
   "__pycache__",
-  "rulespec-nz/target",
+  "crates/rulespec-nz/target",
 ]
 
 [tool.ruff.lint]
@@ -85,7 +85,7 @@ exclude = [
   ".ruff_cache",
   ".venv",
   "__pycache__",
-  "rulespec-nz/target",
+  "crates/rulespec-nz/target",
   "scripts",
   "tests",
 ]
