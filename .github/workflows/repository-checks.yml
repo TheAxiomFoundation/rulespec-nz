@@ -8,7 +8,7 @@ on:
 
 jobs:
   validate:
-    uses: TheAxiomFoundation/.github/.github/workflows/validate-rulespec.yml@b36f534e9058f45b378e6e555939e97c597ef4fe
+    uses: TheAxiomFoundation/.github/.github/workflows/validate-rulespec.yml@a06dc891eb913b09c82545df481662d83cef43ee
     secrets: inherit
     with:
       axiom-encode-ref: fa0da5e834214052cc8d9d381e25ff409dd1062f
@@ -17,6 +17,7 @@ jobs:
       rulespec-us-ref: 0f291b367bf7e15555f9973112278c5cbf221653
       validate-roots: auto
       run-generated-guard: true
+      oracle-coverage-fail-on-empty: true
 
 
   roadmap-coverage:
