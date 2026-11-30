@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tomllib
 from pathlib import Path
 from typing import Any, cast
@@ -46,11 +47,17 @@ def test_ci_readiness_records_live_workflow_checks() -> None:
     manifest = load_json(MANIFEST_PATH)
     workflow_path = ROOT / manifest["ci_readiness"]["workflow"]
     workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
+    toolchain_path = (
+        ROOT / manifest["ci_readiness"]["reusable_validation_workflow_ref_source"]
+    )
+    toolchain = tomllib.loads(toolchain_path.read_text(encoding="utf-8"))
+    validator_ref = toolchain["workflow_toolchain"]["shared_workflow_ref"]
 
     jobs = workflow["jobs"]
+    assert re.fullmatch(r"[0-9a-f]{40}", validator_ref)
     assert (
         jobs["validate"]["uses"]
-        == manifest["ci_readiness"]["reusable_validation_workflow"]
+        == f"{manifest['ci_readiness']['reusable_validation_workflow']}@{validator_ref}"
     )
     assert (
         jobs["roadmap-coverage"]["steps"][1]["run"]
