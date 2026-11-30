@@ -5,10 +5,10 @@ allowed_root_directories:
   - .codex
   - .github
   - conductor
+  - crates
   - data
   - docs
   - nz
-  - rulespec-nz
   - scripts
   - src
   - tests
@@ -89,7 +89,7 @@ path_rules:
     allow_filenames:
       - ".gitkeep"
   - patterns:
-      - "rulespec-nz/**"
+      - "crates/rulespec-nz/**"
     allow_extensions:
       - ".rs"
       - ".toml"
