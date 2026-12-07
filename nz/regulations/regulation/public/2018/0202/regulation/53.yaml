@@ -1,0 +1,68 @@
+format: rulespec/v1
+module:
+  summary: |-
+    A payment made under section 90 of the Act must be made, in MSD’s discretion,—
+    a
+    to the spouse or partner or any child of the deceased; or
+    b
+    to the estate of the deceased;
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/53
+    source_sha256: 129e754ac6ec9a4d284f4f5654eb7ed063f16f0f9d76a94c6f0cd35e58d112ae
+  proof_validation:
+    required: true
+inputs:
+  - name: payment_made_under_section_90
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: recipient_is_spouse_partner_or_child_of_deceased
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: recipient_is_estate_of_deceased
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: recipient_paid_deceased_funeral_expenses
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: recipient_is_appropriate_funeral_director
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: deceased_is_child
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+    entity: Payment
+    dtype: Boolean
+    period: Day
+rules:
+  - name: payment_recipient_requirement_satisfied
+    kind: derived
+    entity: Payment
+    dtype: Judgment
+    period: Day
+    source: Social Security Regulations 2018, regulation 53(a)–(e)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/53
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          not payment_made_under_section_90
+          or recipient_is_spouse_partner_or_child_of_deceased
+          or recipient_is_estate_of_deceased
+          or recipient_paid_deceased_funeral_expenses
+          or recipient_is_appropriate_funeral_director
+          or (
+            deceased_is_child
+            and recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+          )
