@@ -1,0 +1,47 @@
+format: rulespec/v1
+module:
+  summary: |-
+    Temporary additional support may be granted to an applicant for that support only if an application form for the purpose is completed in writing by or on behalf of the applicant.
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/61
+    source_sha256: 3028b82e9983af672ceed01151b677e860783efabc595b010ae6aa5d59cd55ae
+  proof_validation:
+    required: true
+inputs:
+  - name: application_form_completed_in_writing_by_or_on_behalf_of_applicant
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: application_form_provided_by_msd
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: application_form_contains_information_needed_to_assess_eligibility
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: application_form_contains_information_needed_to_determine_rate
+    entity: Person
+    dtype: Boolean
+    period: Day
+rules:
+  - name: temporary_additional_support_application_requirements_satisfied
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    period: Day
+    source: Social Security Regulations 2018, regulation 61(1)–(3)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/61
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          application_form_completed_in_writing_by_or_on_behalf_of_applicant
+          and application_form_provided_by_msd
+          and application_form_contains_information_needed_to_assess_eligibility
+          and application_form_contains_information_needed_to_determine_rate
