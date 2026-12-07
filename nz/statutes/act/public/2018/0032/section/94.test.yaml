@@ -1,0 +1,112 @@
+- name: no_section_94_exclusion
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    ? nz:statutes/act/public/2018/0032/section/94#input.accident_compensation_schedule_1_clause_64_applies_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_part_5_subpart_8_applies_in_respect_of_deceased: false
+    ? nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_section_174_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_part_5_in_respect_of_deceased: false
+    nz:statutes/act/public/2018/0032/section/94#input.deceased_ordinarily_resident_in_new_zealand_on_date_of_death: true
+  output:
+    nz:statutes/act/public/2018/0032/section/94#funeral_grant_not_payable_under_section_90: not_holds
+- name: accident_compensation_exclusion_at_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    ? nz:statutes/act/public/2018/0032/section/94#input.accident_compensation_schedule_1_clause_64_applies_in_respect_of_deceased
+    : true
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_part_5_subpart_8_applies_in_respect_of_deceased: false
+    ? nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_section_174_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_part_5_in_respect_of_deceased: false
+    nz:statutes/act/public/2018/0032/section/94#input.deceased_ordinarily_resident_in_new_zealand_on_date_of_death: true
+  output:
+    nz:statutes/act/public/2018/0032/section/94#funeral_grant_not_payable_under_section_90: holds
+- name: veterans_support_subpart_8_exclusion
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    ? nz:statutes/act/public/2018/0032/section/94#input.accident_compensation_schedule_1_clause_64_applies_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_part_5_subpart_8_applies_in_respect_of_deceased: true
+    ? nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_section_174_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_part_5_in_respect_of_deceased: false
+    nz:statutes/act/public/2018/0032/section/94#input.deceased_ordinarily_resident_in_new_zealand_on_date_of_death: true
+  output:
+    nz:statutes/act/public/2018/0032/section/94#funeral_grant_not_payable_under_section_90: holds
+- name: veterans_support_section_174_payment_exclusion
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    ? nz:statutes/act/public/2018/0032/section/94#input.accident_compensation_schedule_1_clause_64_applies_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_part_5_subpart_8_applies_in_respect_of_deceased: false
+    ? nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_section_174_in_respect_of_deceased
+    : true
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_part_5_in_respect_of_deceased: false
+    nz:statutes/act/public/2018/0032/section/94#input.deceased_ordinarily_resident_in_new_zealand_on_date_of_death: true
+  output:
+    nz:statutes/act/public/2018/0032/section/94#funeral_grant_not_payable_under_section_90: holds
+- name: veterans_support_part_5_payment_exclusion
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    ? nz:statutes/act/public/2018/0032/section/94#input.accident_compensation_schedule_1_clause_64_applies_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_part_5_subpart_8_applies_in_respect_of_deceased: false
+    ? nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_section_174_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_part_5_in_respect_of_deceased: true
+    nz:statutes/act/public/2018/0032/section/94#input.deceased_ordinarily_resident_in_new_zealand_on_date_of_death: true
+  output:
+    nz:statutes/act/public/2018/0032/section/94#funeral_grant_not_payable_under_section_90: holds
+- name: deceased_including_child_not_ordinarily_resident
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    ? nz:statutes/act/public/2018/0032/section/94#input.accident_compensation_schedule_1_clause_64_applies_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_part_5_subpart_8_applies_in_respect_of_deceased: false
+    ? nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_section_174_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_part_5_in_respect_of_deceased: false
+    nz:statutes/act/public/2018/0032/section/94#input.deceased_ordinarily_resident_in_new_zealand_on_date_of_death: false
+  output:
+    nz:statutes/act/public/2018/0032/section/94#funeral_grant_not_payable_under_section_90: holds
+- name: accident_compensation_exclusion_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    ? nz:statutes/act/public/2018/0032/section/94#input.accident_compensation_schedule_1_clause_64_applies_in_respect_of_deceased
+    : true
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_part_5_subpart_8_applies_in_respect_of_deceased: false
+    ? nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_section_174_in_respect_of_deceased
+    : false
+    nz:statutes/act/public/2018/0032/section/94#input.veterans_support_payment_payable_under_part_5_in_respect_of_deceased: false
+    nz:statutes/act/public/2018/0032/section/94#input.deceased_ordinarily_resident_in_new_zealand_on_date_of_death: true
+  output:
+    nz:statutes/act/public/2018/0032/section/94#funeral_grant_not_payable_under_section_90: not_holds
