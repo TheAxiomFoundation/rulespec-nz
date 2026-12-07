@@ -1,0 +1,176 @@
+format: rulespec/v1
+units:
+- name: NZD
+  kind: currency
+  minor_units: 2
+module:
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/98
+    source_sha256: ebc4ded647fedd65626caded51751a5cd7d158d3c6865f1f969f4301b3a71de4
+  proof_validation:
+    required: true
+  deferred_outputs:
+  - output: nz:statutes/act/public/2018/0032/section/98#allowable_costs
+    reason: The prescribed meaning requires regulations made under section 428. The
+      express standard-cost exclusion is encoded separately.
+  - output: nz:statutes/act/public/2018/0032/section/98#cash_assets
+    reason: The meaning prescribed in regulations made under section 428 is unavailable.
+  - output: nz:statutes/act/public/2018/0032/section/98#chargeable_income
+    reason: The meaning prescribed in regulations made under section 428 is unavailable.
+  - output: nz:statutes/act/public/2018/0032/section/98#standard_costs
+    reason: The meaning in section 428(2)(b) is unavailable. Essential costs accepts
+      the independently determined amount as a boundary input.
+inputs:
+- name: allowable_costs
+  entity: Person
+  dtype: Money
+  unit: NZD
+  period: Day
+- name: standard_costs
+  entity: Person
+  dtype: Money
+  unit: NZD
+  period: Day
+- name: allowable_costs_include_standard_costs
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: receives_temporary_additional_support
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: received_under_income_tax_act_2007_subparts_ma_to_mg_or_mz
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: received_under_income_tax_act_2004_subpart_kd
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: received_under_income_tax_act_1994_subpart_kd
+  entity: Payment
+  dtype: Boolean
+  period: Day
+rules:
+- name: definitions_commencement_indicator
+  kind: parameter
+  dtype: Integer
+  source: Social Security Act 2018, section 2
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].effective_from
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "0"
+  - effective_from: '2018-11-26'
+    formula: "1"
+- name: essential_costs
+  kind: derived
+  entity: Person
+  dtype: Money
+  unit: NZD
+  period: Day
+  source: Social Security Act 2018, section 98, essential costs
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/98
+          excerpt: essential costs means the sum of a person’s allowable costs and
+            standard costs
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'if definitions_commencement_indicator == 1: allowable_costs + standard_costs
+      else: 0'
+- name: allowable_costs_excludes_standard_costs
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 98, allowable costs exclusion
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/98
+          excerpt: but does not include standard costs
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'definitions_commencement_indicator == 1
+
+      and not allowable_costs_include_standard_costs'
+- name: temporary_additional_support_recipient_included_as_applicant
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 98, applicant
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/98
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'definitions_commencement_indicator == 1
+
+      and receives_temporary_additional_support'
+- name: tax_credit
+  kind: derived
+  entity: Payment
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 98, tax credit paragraphs (a) to (c)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/98
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "definitions_commencement_indicator == 1\nand (\n  received_under_income_tax_act_2007_subparts_ma_to_mg_or_mz\n\
+      \  or received_under_income_tax_act_2004_subpart_kd\n  or received_under_income_tax_act_1994_subpart_kd\n\
+      )"

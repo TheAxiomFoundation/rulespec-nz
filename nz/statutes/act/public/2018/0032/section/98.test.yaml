@@ -1,0 +1,124 @@
+- name: essential_costs_addition
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.allowable_costs: 125
+    nz:statutes/act/public/2018/0032/section/98#input.standard_costs: 75
+  output:
+    nz:statutes/act/public/2018/0032/section/98#essential_costs: 200
+- name: essential_costs_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.allowable_costs: 125
+    nz:statutes/act/public/2018/0032/section/98#input.standard_costs: 75
+  output:
+    nz:statutes/act/public/2018/0032/section/98#essential_costs: 0
+- name: standard_cost_exclusion_satisfied
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.allowable_costs_include_standard_costs: false
+  output:
+    nz:statutes/act/public/2018/0032/section/98#allowable_costs_excludes_standard_costs: holds
+- name: standard_cost_component_violates_exclusion
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.allowable_costs_include_standard_costs: true
+  output:
+    nz:statutes/act/public/2018/0032/section/98#allowable_costs_excludes_standard_costs: not_holds
+- name: exclusion_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.allowable_costs_include_standard_costs: false
+  output:
+    nz:statutes/act/public/2018/0032/section/98#allowable_costs_excludes_standard_costs: not_holds
+- name: recipient_included
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.receives_temporary_additional_support: true
+  output:
+    nz:statutes/act/public/2018/0032/section/98#temporary_additional_support_recipient_included_as_applicant: holds
+- name: nonrecipient_inclusion_inoperative
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.receives_temporary_additional_support: false
+  output:
+    nz:statutes/act/public/2018/0032/section/98#temporary_additional_support_recipient_included_as_applicant: not_holds
+- name: recipient_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/98#input.receives_temporary_additional_support: true
+  output:
+    nz:statutes/act/public/2018/0032/section/98#temporary_additional_support_recipient_included_as_applicant: not_holds
+- name: tax_credit_categories
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2007_subparts_ma_to_mg_or_mz: true
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2004_subpart_kd: false
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_1994_subpart_kd: false
+    - nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2007_subparts_ma_to_mg_or_mz: false
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2004_subpart_kd: true
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_1994_subpart_kd: false
+    - nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2007_subparts_ma_to_mg_or_mz: false
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2004_subpart_kd: false
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_1994_subpart_kd: true
+    - nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2007_subparts_ma_to_mg_or_mz: false
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2004_subpart_kd: false
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_1994_subpart_kd: false
+  output:
+    nz:statutes/act/public/2018/0032/section/98#tax_credit:
+    - holds
+    - holds
+    - holds
+    - not_holds
+- name: tax_credit_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2007_subparts_ma_to_mg_or_mz: true
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_2004_subpart_kd: false
+      nz:statutes/act/public/2018/0032/section/98#input.received_under_income_tax_act_1994_subpart_kd: false
+  output:
+    nz:statutes/act/public/2018/0032/section/98#tax_credit:
+    - not_holds
