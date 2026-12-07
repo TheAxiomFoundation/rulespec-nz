@@ -1,0 +1,40 @@
+- name: determination_below_maximum
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/55#input.msd_determined_appropriate_funeral_expenses: 2000
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/55#funeral_grant_amount: 2000
+- name: determination_at_maximum
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/55#input.msd_determined_appropriate_funeral_expenses: 2697.43
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/55#funeral_grant_amount: 2697.43
+- name: determination_above_maximum
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/55#input.msd_determined_appropriate_funeral_expenses: 3000
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/55#funeral_grant_amount: 2697.43
+- name: negative_amount_is_floored
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/55#input.msd_determined_appropriate_funeral_expenses: -100
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/55#funeral_grant_amount: 0

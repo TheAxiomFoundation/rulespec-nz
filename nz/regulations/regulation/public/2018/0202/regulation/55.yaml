@@ -1,0 +1,59 @@
+format: rulespec/v1
+module:
+  summary: A funeral grant under section 90 of the Act is of an amount, not exceeding
+    $2,697.43 , that MSD determines is appropriate to meet the deceased person’s reasonable
+    funeral expenses.
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/55
+    source_sha256: 3639f059c12c28dc2e2610d56f98fb503526f29e618db9d2d4088d026263cfd6
+  proof_validation:
+    required: true
+units:
+- name: NZD
+  kind: currency
+  minor_units: 2
+inputs:
+- name: msd_determined_appropriate_funeral_expenses
+  entity: Person
+  dtype: Money
+  unit: NZD
+  period: Day
+rules:
+- name: funeral_grant_maximum
+  kind: parameter
+  dtype: Money
+  unit: NZD
+  source: Social Security Regulations 2018, regulation 55
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/55
+          excerpt: not exceeding $2,697.43
+  versions:
+  - effective_from: '2026-04-05'
+    formula: "2697.43"
+- name: funeral_grant_amount
+  kind: derived
+  entity: Person
+  dtype: Money
+  unit: NZD
+  period: Day
+  source: Social Security Regulations 2018, regulation 55
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/55
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/55
+          excerpt: not exceeding $2,697.43
+  versions:
+  - effective_from: '2026-04-05'
+    formula: min(max(0, msd_determined_appropriate_funeral_expenses), funeral_grant_maximum)
