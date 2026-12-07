@@ -1,0 +1,160 @@
+- name: commencement_day_arranged_affairs_all_powers_available
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: true
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: true
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : false
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: true
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: holds
+- name: day_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: true
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: true
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : false
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: true
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: not_holds
+- name: person_is_not_an_applicant
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: false
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: true
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : false
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: true
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: not_holds
+- name: no_support_already_granted_only_application_powers_available
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: true
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: true
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : false
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: false
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: not_holds
+- name: no_adverse_finding
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: true
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : false
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: true
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: not_holds
+- name: failure_to_take_reasonable_cost_or_income_steps
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: true
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : true
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : false
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: true
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: holds
+- name: failure_to_pursue_assistance_with_possible_entitlement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: true
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : true
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: true
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: holds
+- name: unpursued_assistance_without_possible_entitlement_does_not_trigger
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/97#input.is_applicant_for_temporary_additional_support: true
+    nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify: false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    : false
+    ? nz:statutes/act/public/2018/0032/section/97#input.msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    : false
+    nz:statutes/act/public/2018/0032/section/97#input.temporary_additional_support_already_granted: true
+  output:
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_discretion_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_refused: not_holds
+    nz:statutes/act/public/2018/0032/section/97#temporary_additional_support_may_be_granted_at_reduced_rate: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_rate_may_be_reduced: not_holds
+    nz:statutes/act/public/2018/0032/section/97#granted_temporary_additional_support_may_be_cancelled: not_holds
