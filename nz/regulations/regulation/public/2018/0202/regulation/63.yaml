@@ -1,0 +1,82 @@
+format: rulespec/v1
+module:
+  summary: "Subclause (2) applies, instead of regulation 62(3), when calculating under\
+    \ regulation 62(1) the amount of temporary additional support that may be granted\
+    \ per week to a person who MSD is satisfied is\u2014\na person of the kind referred\
+    \ to in section 205(1)\uFEFF(a) of the Act;\na person referred to in section 205(1)\uFEFF\
+    (b) of the Act; or\na person referred to in section 205(1)\uFEFF(c) of the Act.\n\
+    The upper limit is the higher of\u2014\nthe appropriate maximum rate of accommodation\
+    \ supplement that would be applicable if section 19(1) of the Act did not prohibit\
+    \ the person receiving a benefit; and\nthe upper limit in regulation 62(3)."
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/63
+    source_sha256: d97db18dab62399342fa803781ba02602909298c74346ead1092f10ba15568c2
+  proof_validation:
+    required: true
+inputs:
+- name: msd_satisfied_person_is_pending_refugee_or_protected_person_claimant_under_section_205_1_a
+  entity: Person
+  dtype: Boolean
+  period: Week
+- name: msd_satisfied_person_is_recognised_refugee_or_protected_person_under_section_205_1_b
+  entity: Person
+  dtype: Boolean
+  period: Week
+- name: msd_satisfied_person_is_residence_visa_applicant_compelled_to_remain_under_section_205_1_c
+  entity: Person
+  dtype: Boolean
+  period: Week
+- name: maximum_accommodation_supplement_without_section_19_1_prohibition
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: upper_limit_under_regulation_62_3
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+rules:
+- name: varied_upper_limit_applies
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Week
+  source: "Social Security Regulations 2018, regulation 63(1)(a)\u2013(c)"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/63
+  versions:
+  - effective_from: '2026-04-05'
+    formula: 'msd_satisfied_person_is_pending_refugee_or_protected_person_claimant_under_section_205_1_a
+
+      or msd_satisfied_person_is_recognised_refugee_or_protected_person_under_section_205_1_b
+
+      or msd_satisfied_person_is_residence_visa_applicant_compelled_to_remain_under_section_205_1_c'
+- name: temporary_additional_support_upper_limit_after_variation
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: "Social Security Regulations 2018, regulation 63(1)\u2013(2)"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/63
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/63
+          excerpt: "The upper limit is the higher of\u2014"
+  versions:
+  - effective_from: '2026-04-05'
+    formula: 'if varied_upper_limit_applies: max(maximum_accommodation_supplement_without_section_19_1_prohibition,
+      upper_limit_under_regulation_62_3) else: upper_limit_under_regulation_62_3'
