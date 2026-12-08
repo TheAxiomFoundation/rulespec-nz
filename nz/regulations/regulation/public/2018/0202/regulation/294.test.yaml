@@ -1,0 +1,33 @@
+- name: exclusion_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/294#input.income_component_amount: 100
+    nz:regulations/regulation/public/2018/0202/regulation/294#input.income_component_declared_not_income_by_schedule_8: true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/294#income_excluded_under_schedule_8: 0
+- name: exclusion_at_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/294#input.income_component_amount: 100
+    nz:regulations/regulation/public/2018/0202/regulation/294#input.income_component_declared_not_income_by_schedule_8: true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/294#income_excluded_under_schedule_8: 100
+- name: component_not_declared_excluded
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/294#input.income_component_amount: 100
+    nz:regulations/regulation/public/2018/0202/regulation/294#input.income_component_declared_not_income_by_schedule_8: false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/294#income_excluded_under_schedule_8: 0
