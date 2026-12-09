@@ -5361,6 +5361,33 @@
           "source_family": "rates_rebate"
         }
       ]
+    },
+    {
+      "path": "nz/regulations/regulation/public/2018/0202/regulation/55.yaml",
+      "surface_ids": [
+        "nz/regulations/regulation/public/2018/0202/regulation/55"
+      ],
+      "source_families": [
+        "nz_regulations_regulation_public_2018_0202_regulation_55"
+      ],
+      "authority": "official_nz_legislation",
+      "source_route": "pco_bulk_xml_extract",
+      "oracle_links": [],
+      "triangulation_status": "inventory_seeded",
+      "rules": [
+        {
+          "id": "nz:regulations/regulation/public/2018/0202/regulation/55#funeral_grant_maximum",
+          "name": "funeral_grant_maximum",
+          "kind": "parameter",
+          "source_family": "55"
+        },
+        {
+          "id": "nz:regulations/regulation/public/2018/0202/regulation/55#funeral_grant_amount",
+          "name": "funeral_grant_amount",
+          "kind": "derived",
+          "source_family": "55"
+        }
+      ]
     }
   ],
   "duplicate_clusters": [

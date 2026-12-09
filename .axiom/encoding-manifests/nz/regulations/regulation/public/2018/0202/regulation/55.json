@@ -1,0 +1,86 @@
+{
+  "applied_files": [
+    {
+      "path": "nz/regulations/regulation/public/2018/0202/regulation/55.yaml",
+      "sha256": "ca5a3969a10d521504412fb1289c33e65d2259763be028e8bd6189ffa8ef4b98"
+    },
+    {
+      "path": "nz/regulations/regulation/public/2018/0202/regulation/55.test.yaml",
+      "sha256": "246f1afc6a1a1549074703675abf3782ddf5ad42cd2a8d0c7df4c88026b72131"
+    }
+  ],
+  "axiom_encode_git": {
+    "commit": "7541e8d1f785c970b5a7208c9f5c542087e7ee87",
+    "dirty_tracked": false,
+    "identity_source": "trusted-runtime-attestation",
+    "root": "/opt/axiom-verification/python/runtime-attestation.json",
+    "version": "0.2.2424",
+    "version_commit": "7541e8d1f785c970b5a7208c9f5c542087e7ee87"
+  },
+  "axiom_encode_version": "0.2.2424",
+  "citation": "nz/regulation/regulation/public/2018/0202/regulation/55",
+  "generated_at": "2026-12-09T02:59:31.302821+00:00",
+  "reviewed_rulespec_ref": "39899bba085296ba51c04abd0916cf07f190de40",
+  "run_id": "48148296452",
+  "schema_version": "axiom-encode/applied-rulespec/v5",
+  "signature": {
+    "algorithm": "ed25519-domain-v1",
+    "key_id": "sha256:24a78725a23b1c83cfc38bdc22f75401d8008e7a8477796b55179d1fc79c4d9a",
+    "value": "sWLOzsDOkEBpROXCds+dRuXvM5r2gHu5HZ4EfJIIqj0V95EhFGK1Zj7hT7putomoL42PpLOuk1IT3f8FFuJtAA=="
+  },
+  "source_attestation": {
+    "component_rows": [],
+    "corpus_release": "nz-rulespec-2026-10-23-amendment-markers",
+    "corpus_release_content_sha256": "4b9ae58eb2fe55dd12d8ee9526c13fff0b75c122251ab4dbcaa40ff04dee7bc2",
+    "corpus_release_selector_sha256": "314abe777b37aadbe0e8848c7ae059d357a1d00aeb9aed340f61fb6e2c166051",
+    "corpus_source": "local",
+    "expression_date": "2026-06-16",
+    "generation_input_sha256": "3639f059c12c28dc2e2610d56f98fb503526f29e618db9d2d4088d026263cfd6",
+    "provision_file": "data/corpus/provisions/nz/regulation/2026-06-16-rulespec-nz-pco.jsonl",
+    "provision_file_sha256": "a9b0427491069803dce9800a0d86e4afa3dd40a8e5d4e5357d99bed135dfcb0d",
+    "requested_corpus_citation_path": "nz/regulation/regulation/public/2018/0202/regulation/55",
+    "resolved_corpus_citation_path": "nz/regulation/regulation/public/2018/0202/regulation/55",
+    "resolved_text_sha256": "3639f059c12c28dc2e2610d56f98fb503526f29e618db9d2d4088d026263cfd6",
+    "row": {
+      "body_sha256": "3639f059c12c28dc2e2610d56f98fb503526f29e618db9d2d4088d026263cfd6",
+      "citation_path": "nz/regulation/regulation/public/2018/0202/regulation/55",
+      "document_class": "regulation",
+      "expression_date": "2026-06-16",
+      "jurisdiction": "nz",
+      "line_number": 386,
+      "provision_file": "data/corpus/provisions/nz/regulation/2026-06-16-rulespec-nz-pco.jsonl",
+      "provision_file_sha256": "a9b0427491069803dce9800a0d86e4afa3dd40a8e5d4e5357d99bed135dfcb0d",
+      "record_id": "6b4d9ec3-59d4-53b7-9bdd-0120c4bc7357",
+      "source_as_of": "2026-06-16",
+      "source_path": "sources/nz/regulation/2026-06-16-rulespec-nz-pco/regulation/public/2018/0202/wholeof.xml",
+      "version": "2026-06-16-rulespec-nz-pco"
+    },
+    "rulespec_root": "rulespec-nz/nz",
+    "source_as_of": "2026-06-16",
+    "source_sha256": "3639f059c12c28dc2e2610d56f98fb503526f29e618db9d2d4088d026263cfd6"
+  },
+  "tool": "axiom-encode promote-reviewed-candidate",
+  "validation_execution": {
+    "axiom_encode": {
+      "commit": "7541e8d1f785c970b5a7208c9f5c542087e7ee87",
+      "identity_source": "trusted-runtime-attestation",
+      "repository": "github.com/TheAxiomFoundation/axiom-encode",
+      "version": "0.2.2424"
+    },
+    "axiom_rules_engine": {
+      "commit": "363c6a6c56f7ad130996b63f7a09cfd4c3d9b021",
+      "repository": "github.com/TheAxiomFoundation/axiom-rules-engine"
+    },
+    "policy_pre_apply": {
+      "pre_apply_content_sha256": "9da133986978d48fce517b9c942d03e06255cd96ba97ea0196726bcf8d7723ec",
+      "pre_apply_file_count": 84,
+      "rulespec_root": "rulespec-nz/nz",
+      "toolchain_contract_sha256": "ebc6abe16bb0357ebfee1631862f9af94fb46f4c7830653ecf40ab9133aefeb8",
+      "validation_waiver_set_sha256": "b3dcfd72a0a476cd27600cef9ea2f634e22cf04cd87b80c6f891749ba24ef165"
+    },
+    "rulespec_dependencies": [],
+    "rulespec_scope": "full_checkout",
+    "schema": "axiom-encode/apply-validation-execution/v2"
+  },
+  "validation_waiver_set_sha256": "b3dcfd72a0a476cd27600cef9ea2f634e22cf04cd87b80c6f891749ba24ef165"
+}

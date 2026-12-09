@@ -15,7 +15,12 @@ ALLOWED_SOURCE_VERIFICATION_KEYS = {"corpus_citation_path", "source_sha256"}
 # The blocker ledger records the 40 modules of the nz-rulespec-2026-07-20 cut.
 # Modules added later through signed reviewed-candidate promotion are not in it
 # and must not cite a blocked source.
-POST_CUT_MODULES = frozenset({"nz/statutes/act/public/2018/0032/section/75.yaml"})
+POST_CUT_MODULES = frozenset(
+    {
+        "nz/regulations/regulation/public/2018/0202/regulation/55.yaml",
+        "nz/statutes/act/public/2018/0032/section/75.yaml",
+    },
+)
 
 
 def _modules() -> dict[str, dict[str, Any]]:
@@ -41,7 +46,7 @@ def test_atomic_modules_use_only_singular_fail_closed_provenance() -> None:
     modules = _modules()
     proof_atom_count = 0
 
-    assert len(modules) == 41
+    assert len(modules) == 42
     assert set(modules) >= POST_CUT_MODULES
     for relative, payload in modules.items():
         module = payload.get("module")
@@ -79,7 +84,7 @@ def test_atomic_modules_use_only_singular_fail_closed_provenance() -> None:
                     assert isinstance(source["excerpt"], str)
                     assert source["excerpt"]
 
-    assert proof_atom_count == 1248
+    assert proof_atom_count == 1251
     # Only signed post-cut modules carry an encoder apply manifest, one each,
     # mirrored under .axiom/encoding-manifests.
     manifests = sorted(
