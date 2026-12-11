@@ -1,0 +1,85 @@
+format: rulespec/v1
+module:
+  proof_validation:
+    required: true
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/54
+    source_sha256: e0088071c805e2f176a0377acc9c41aa023e3a692ef5a2c4910854a545176119
+  summary: |-
+    MSD may pay a funeral grant on the condition that the whole or part of it will be repaid if it is later established that there was no eligibility for all or any part of that payment.
+    A funeral grant payment to be repaid under subclause (2), because it is later established that there was no eligibility for all or any part of that payment, is—
+    a
+    a debt due to the Crown for the purposes of section 353(a) of the Act from the person to whom the funeral grant payment was made; and
+    b
+    subject to recovery under section 362(1) (MSD’s duty to recover debts) of the Act.
+inputs:
+  - name: payability_uncertain_due_to_undetermined_estate
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: payability_uncertain_due_to_undetermined_tested_income
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: funeral_grant_paid_on_conditional_repayment_terms
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: later_established_no_eligibility_for_all_or_part_of_payment
+    entity: Payment
+    dtype: Boolean
+    period: Day
+rules:
+  - name: conditional_funeral_grant_payment_permitted
+    kind: derived
+    entity: Payment
+    dtype: Judgment
+    period: Day
+    source: Social Security Regulations 2018, regulation 54(1)–(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/54
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          payability_uncertain_due_to_undetermined_estate
+          or payability_uncertain_due_to_undetermined_tested_income
+  - name: repayable_payment_is_crown_debt_from_recipient
+    kind: derived
+    entity: Payment
+    dtype: Judgment
+    period: Day
+    source: Social Security Regulations 2018, regulation 54(2)–(3)(a)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/54
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          funeral_grant_paid_on_conditional_repayment_terms
+          and later_established_no_eligibility_for_all_or_part_of_payment
+  - name: repayable_payment_subject_to_debt_recovery
+    kind: derived
+    entity: Payment
+    dtype: Judgment
+    period: Day
+    source: Social Security Regulations 2018, regulation 54(3)(b)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/54
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          repayable_payment_is_crown_debt_from_recipient
