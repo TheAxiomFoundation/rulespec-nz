@@ -1,0 +1,322 @@
+- name: commencement_day_conditions_met_at_cash_assets_limit
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: day_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: chargeable_income_equal_to_essential_costs
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 200
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: cash_assets_above_prescribed_limit
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1001
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: prescribed_criteria_not_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: false
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: regulation_requirements_not_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: false
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: accommodation_funding_blocks_residential_care_cost_support
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: true
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: holds
+- name: care_outside_own_home_funding_blocks_residential_care_cost_support
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: true
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: holds
+- name: funded_accommodation_does_not_block_other_support_costs
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: true
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: funded_accommodation_without_listed_disability
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: true
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
+- name: intellectual_disability_and_funded_accommodation
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: true
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: holds
+- name: physical_disability_and_funded_accommodation
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: true
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: holds
+- name: sensory_disability_and_funded_accommodation
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: true
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: false
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: not_holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: holds
+- name: funded_care_outside_own_home_does_not_block_other_support_costs
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/96#input.chargeable_income: 100
+    nz:statutes/act/public/2018/0032/section/96#input.essential_costs: 200
+    nz:statutes/act/public/2018/0032/section/96#input.cash_assets: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.prescribed_cash_assets_limit: 1000
+    nz:statutes/act/public/2018/0032/section/96#input.meets_prescribed_criteria: true
+    nz:statutes/act/public/2018/0032/section/96#input.meets_section_428_regulation_requirements: true
+    nz:statutes/act/public/2018/0032/section/96#input.support_is_in_respect_of_residential_care_services_cost: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_psychiatric_disability: true
+    nz:statutes/act/public/2018/0032/section/96#input.has_intellectual_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_physical_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.has_sensory_disability: false
+    nz:statutes/act/public/2018/0032/section/96#input.accommodation_costs_wholly_or_partly_funded_under_pae_ora_act: false
+    nz:statutes/act/public/2018/0032/section/96#input.care_outside_own_home_wholly_or_partly_funded_under_pae_ora_act: true
+  output:
+    nz:statutes/act/public/2018/0032/section/96#temporary_additional_support_statutory_conditions_met: holds
+    nz:statutes/act/public/2018/0032/section/96#residential_care_cost_support_must_not_be_granted: not_holds
