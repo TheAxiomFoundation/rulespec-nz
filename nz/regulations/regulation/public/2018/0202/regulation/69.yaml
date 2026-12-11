@@ -1,0 +1,468 @@
+format: rulespec/v1
+module:
+  summary: "For the purposes of this subpart and of section 98 of the Act, chargeable\
+    \ income , in relation to a person, includes the weekly total of all of the items\
+    \ in subclause (3), after deducting the amount (if any) MSD estimates or determines\
+    \ is payable (where applicable) for income tax, for ACC earner levies, or for\
+    \ both, on any of those items.\nA reference in this subpart to a person includes\
+    \ a reference to the person’s spouse or partner.\nThe items referred to in subclause\
+    \ (1) are (subject to regulation 70 )—\nthe net rate of any benefit payable to\
+    \ the person under the Act (other than an orphan’s benefit, an unsupported child’s\
+    \ benefit, a winter energy payment, or any childcare assistance):\nPayments under\
+    \ subclause (3)\uFEFF(g)—\ndo not include any payments for childcare assistance\
+    \ or any payments made under any of the programmes specified in subclause (5).\n\
+    In calculating the amount of a person’s chargeable income, MSD must disregard\
+    \ any deduction or reduction of the amount of any item of that income made or\
+    \ imposed by or under any statutory power, or under any deduction notice or attachment\
+    \ order or otherwise, on account of any debt, liability, sanction, penalty, child\
+    \ support payment, or student loan repayment.\nSubclause (6) overrides subclauses\
+    \ (1) to (5)."
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+    source_sha256: 47d0784e09a295a33587ab89ca9badc75fb46bfa7625d357598c42b1d664f727
+  proof_validation:
+    required: true
+rules:
+- name: related_spouse_or_partner
+  kind: derived_relation
+  source: Social Security Regulations 2018, regulation 69(2)
+  derived_relation:
+    arity: 2
+    source_relation: spouse_or_partner
+    entity: Person
+    member_relation: related_spouse_or_partner
+    slot_entities:
+    - Person
+    - Person
+    current_slot: 0
+    related_slot: 1
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "true"
+- name: included_benefits
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: Social Security Regulations 2018, regulation 69(3)(a)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: net_benefits - orphans_benefit - unsupported_childs_benefit - winter_energy_payment
+      - benefit_childcare_assistance
+- name: included_tax_credits
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: Social Security Regulations 2018, regulation 69(3)(b)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'tax_credit_instalments + (if msd_considers_non_instalment_tax_credit_entitled:
+      non_instalment_tax_credits else: 0)'
+- name: included_special_assistance
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: Social Security Regulations 2018, regulation 69(3)(g), (4) and (5)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'min(special_assistance_payments, special_assistance_for_income_replacement_or_supplement)
+
+      - special_assistance_childcare
+
+      - away_from_home_allowance
+
+      - home_help
+
+      - social_rehabilitation_assistance
+
+      - special_transfer_allowance
+
+      - families_package_transitional_assistance
+
+      - employment_and_work_readiness_assistance
+
+      - income_support_package_transitional_assistance
+
+      - abatement_threshold_increase_transitional_assistance
+
+      - benefit_rate_increase_transitional_assistance
+
+      - severe_weather_events_taa'
+- name: disregarded_reductions
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: Social Security Regulations 2018, regulation 69(6) and (7)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: ordering
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: debt_reductions + liability_reductions + sanction_reductions + penalty_reductions
+      + child_support_reductions + student_loan_repayment_reductions
+- name: weekly_items_after_reductions
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: Social Security Regulations 2018, regulation 69(1), (3) and (6)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'included_benefits + included_tax_credits
+
+      + parental_leave_payments + veterans_pensions_and_allowances
+
+      + new_zealand_superannuation + income_under_schedule_3_part_2
+
+      + child_support_excess_payments + included_special_assistance
+
+      + student_accommodation_benefit + student_basic_grant
+
+      + student_independent_circumstances_grant + student_loan_living_costs
+
+      - exempted_payments_and_income_under_regulation_70
+
+      - income_tax_estimated_or_determined_by_msd
+
+      - acc_earner_levies_estimated_or_determined_by_msd
+
+      - disregarded_reductions'
+- name: individual_chargeable_income
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: Social Security Regulations 2018, regulation 69(1), (3) to (7)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+      - path: versions[0].formula
+        kind: ordering
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: weekly_items_after_reductions + disregarded_reductions
+- name: chargeable_income
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  source: Social Security Regulations 2018, regulation 69(1), (2) and (7)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/69
+  versions:
+  - effective_from: '0001-01-01'
+    formula: individual_chargeable_income + sum(related_spouse_or_partner.individual_chargeable_income)
+- name: spouse_or_partner
+  kind: data_relation
+  source: Social Security Regulations 2018, regulation 69(2)
+  data_relation:
+    predicate: spouse_or_partner
+    arity: 2
+    arguments:
+    - Person
+    - Person
+inputs:
+- name: net_benefits
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Net benefits payable under the Act before the reductions disregarded
+    by subclause (6), including the separately identified excluded benefits.
+- name: orphans_benefit
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: unsupported_childs_benefit
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: winter_energy_payment
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: benefit_childcare_assistance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: tax_credit_instalments
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Credits under subparts MA to MG and MZ paid by instalments under sections
+    80KI to 80KU.
+- name: non_instalment_tax_credits
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Credits under subparts MA to MG and MZ not paid by instalments.
+- name: msd_considers_non_instalment_tax_credit_entitled
+  entity: Person
+  dtype: Boolean
+  period: Week
+- name: parental_leave_payments
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Payments payable under Part 7A of the Parental Leave and Employment
+    Protection Act 1987.
+- name: veterans_pensions_and_allowances
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Pensions and allowances payable under the Veterans' Support Act 2014,
+    with each payment counted once across paragraphs (d) and (e).
+- name: new_zealand_superannuation
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: income_under_schedule_3_part_2
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Includes information share child support payments that are weekly income
+    under clauses 3 and 8 and Part 3A.
+- name: child_support_excess_payments
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Includes mixed child support payments described in clause 8(na) of
+    Schedule 3.
+- name: special_assistance_payments
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Periodical special assistance under section 101(1), including Telephone
+    Costs Payment Programme payments, before excluding cost reimbursements, childcare
+    assistance and listed programmes.
+- name: special_assistance_for_income_replacement_or_supplement
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Portion of special_assistance_payments that MSD considers replaces
+    lost income or maintains or supplements income and is not for paying or reimbursing
+    specified costs.
+- name: special_assistance_childcare
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Childcare assistance within special_assistance_for_income_replacement_or_supplement.
+- name: away_from_home_allowance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Away from Home Allowance Programme payments within the income-purpose
+    special assistance amount.
+- name: home_help
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Home Help Programme payments within the income-purpose special assistance
+    amount.
+- name: social_rehabilitation_assistance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Social Rehabilitation Assistance Programme payments within the income-purpose
+    special assistance amount.
+- name: special_transfer_allowance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Special Transfer Allowance Programme 2000 payments within the income-purpose
+    special assistance amount.
+- name: families_package_transitional_assistance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Families Package (Transitional Assistance) Programme payments within
+    the income-purpose special assistance amount.
+- name: employment_and_work_readiness_assistance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Employment and Work Readiness Assistance Programme payments within
+    the income-purpose special assistance amount.
+- name: income_support_package_transitional_assistance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Income Support Package (Transitional Assistance) Programme payments
+    within the income-purpose special assistance amount.
+- name: abatement_threshold_increase_transitional_assistance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Abatement Threshold Increase (Transitional Assistance) Programme 2021
+    payments within the income-purpose special assistance amount.
+- name: benefit_rate_increase_transitional_assistance
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Benefit Rate Increase (Transitional Assistance) Programme 2021 payments
+    within the income-purpose special assistance amount.
+- name: severe_weather_events_taa
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Severe Weather Events TAA Programme payments within the income-purpose
+    special assistance amount.
+- name: student_accommodation_benefit
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: student_basic_grant
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: student_independent_circumstances_grant
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: student_loan_living_costs
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: exempted_payments_and_income_under_regulation_70
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Amount within the otherwise included categories exempted by regulation
+    70, measured before subclause (6) reductions.
+- name: income_tax_estimated_or_determined_by_msd
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Applicable income tax on the included items, estimated or determined
+    payable by MSD.
+- name: acc_earner_levies_estimated_or_determined_by_msd
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+  description: Applicable ACC earner levies on the included items, estimated or determined
+    payable by MSD.
+- name: debt_reductions
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: liability_reductions
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: sanction_reductions
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: penalty_reductions
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: child_support_reductions
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
+- name: student_loan_repayment_reductions
+  entity: Person
+  dtype: Money
+  period: Week
+  units: NZD
