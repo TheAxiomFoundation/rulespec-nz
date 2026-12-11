@@ -1,0 +1,96 @@
+format: rulespec/v1
+module:
+  summary: 'The deficiency is the amount (if any) by which the applicant’s standard
+    costs exceed the applicant’s disposable income
+
+    The upper limit is 30% of the total before abatement on account of income or other
+    deduction of the net rate per week'
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/62
+    source_sha256: d9361a1a281340706121ef45cdd7fac985bdcca48a6b343fc61944744b24b0d9
+  proof_validation:
+    required: true
+  deferred_outputs:
+  - output: nz:regulations/regulation/public/2018/0202/regulation/62#temporary_additional_support
+    reason: The final weekly amount requires the applicable upper limit under regulation
+      63 and the availability and amount of the disability exception under regulation
+      64. Neither cited provision is supplied as executable context. The deficiency
+      and standard upper-limit calculation are encoded independently.
+    source_values:
+    - nz:regulations/regulation/public/2018/0202/regulation/62#upper_limit_rate
+inputs:
+- name: standard_costs_under_regulation_57
+  entity: Person
+  dtype: Money
+  period: Week
+- name: disposable_income_under_regulation_57
+  entity: Person
+  dtype: Money
+  period: Week
+- name: applicant_and_partner_are_non_beneficiaries
+  entity: Person
+  dtype: Boolean
+  period: Week
+- name: specified_benefits_net_weekly_total_before_deductions
+  entity: Person
+  dtype: Money
+  period: Week
+- name: hypothetical_jobseeker_support_net_weekly_total_before_deductions
+  entity: Person
+  dtype: Money
+  period: Week
+rules:
+- name: upper_limit_rate
+  kind: parameter
+  dtype: Rate
+  source: Social Security Regulations 2018, regulation 62(3)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/62
+          excerpt: The upper limit is 30%
+  versions:
+  - effective_from: '2026-04-05'
+    formula: "0.30"
+- name: deficiency
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  source: Social Security Regulations 2018, regulation 62(2)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/62
+  versions:
+  - effective_from: '2026-04-05'
+    formula: max(0, standard_costs_under_regulation_57 - disposable_income_under_regulation_57)
+- name: standard_upper_limit
+  kind: derived
+  entity: Person
+  dtype: Money
+  period: Week
+  source: Social Security Regulations 2018, regulation 62(3)(a)–(b)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/62
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/62
+          excerpt: of the 1 or more specified benefits payable to the applicant and
+            the applicant’s spouse or partner (if any)
+  versions:
+  - effective_from: '2026-04-05'
+    formula: 'upper_limit_rate * (if applicant_and_partner_are_non_beneficiaries:
+      hypothetical_jobseeker_support_net_weekly_total_before_deductions else: specified_benefits_net_weekly_total_before_deductions)'
