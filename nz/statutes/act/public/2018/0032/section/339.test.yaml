@@ -1,0 +1,265 @@
+- name: personal_payment_and_instalment_scope
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+  output:
+    nz:statutes/act/public/2018/0032/section/339#benefit_instalment_recipient_payment_permitted:
+    - holds
+    - not_holds
+    - not_holds
+- name: personal_payment_subject_to_contrary_provisions
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : true
+  output:
+    nz:statutes/act/public/2018/0032/section/339#benefit_instalment_recipient_payment_permitted:
+    - holds
+    - not_holds
+- name: authorised_recipient_direction_and_override_boundaries
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: true
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: true
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: true
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: true
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: true
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : true
+  output:
+    nz:statutes/act/public/2018/0032/section/339#benefit_instalment_recipient_payment_permitted:
+    - holds
+    - not_holds
+    - not_holds
+    - not_holds
+    - not_holds
+    - not_holds
+- name: appointed_recipient_and_payments_without_required_beneficiary_consent
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: false
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+    - nz:statutes/act/public/2018/0032/section/339#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_beneficiary_personally: false
+      nz:statutes/act/public/2018/0032/section/339#input.msd_directs_this_recipient_payment: true
+      nz:statutes/act/public/2018/0032/section/339#input.msd_has_good_cause_for_this_direction: true
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary: false
+      nz:statutes/act/public/2018/0032/section/339#input.beneficiary_lacks_sufficient_capacity_in_law: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_appointed_by_msd_to_receive_it: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/339#input.payment_is_to_or_for_benefit_of_beneficiary_dependent_children: true
+      ? nz:statutes/act/public/2018/0032/section/339#input.contrary_provisions_displace_this_recipient_permission_under_subsection_2
+      : false
+  output:
+    nz:statutes/act/public/2018/0032/section/339#benefit_instalment_recipient_payment_permitted:
+    - holds
+    - not_holds
+    - not_holds
+    - holds
+    - holds
+    - holds
