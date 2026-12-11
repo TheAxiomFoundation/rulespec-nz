@@ -1,0 +1,144 @@
+format: rulespec/v1
+module:
+  summary: |-
+    The Minister may from time to time, by written notice, approve and establish welfare programmes for the purpose of granting special assistance.
+    A welfare programme approved and established by the Minister under subsection (1)—
+    must be administered by MSD; and
+    may provide for any specified provision of this Act to apply to the programme and to any specified class or classes of person as if the special assistance authorised by the programme were a benefit under this Act.
+    This section is subject to clause 21 (how costs, etc, for approved programme of special assistance may be affected by debt, or health or disability, insurance payment) of Schedule 3.
+    A notice under this section is secondary legislation.
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/101
+    source_sha256: cad6e5811b173ee2ab07a1f6bd38499e517b4d45064bc3ec46b2cab496e7a4df
+  proof_validation:
+    required: true
+  deferred_outputs:
+    - output: nz:statutes/act/public/2018/0032/section/101#special_assistance_programme_authority_after_qualification
+      reason: >-
+        Schedule 3 clause 21 qualifies this section. Its operative text and
+        executable export are unavailable in the supplied context. The rules
+        below evaluate establishment formalities and independent statutory
+        requirements, without determining authority after that qualification.
+    - output: nz:statutes/act/public/2018/0032/section/101#specified_act_provisions_apply_as_to_benefit
+      reason: >-
+        Actual application requires the programme's optional specification of
+        Act provisions and person classes, the specified provisions themselves,
+        and the Schedule 3 clause 21 qualification. These dependencies are not
+        supplied. The specification requirement below does not determine an
+        individual's entitlement or amount.
+inputs:
+  - name: minister_approved_and_established_programme
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+  - name: programme_established_by_written_notice
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+  - name: programme_purpose_is_granting_special_assistance
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+  - name: programme_approved_and_established_under_subsection_1
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+  - name: programme_administered_by_msd
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+  - name: programme_elects_application_as_if_assistance_were_a_benefit
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+  - name: programme_specifies_act_provision
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+  - name: programme_specifies_person_class_or_classes
+    entity: WelfareProgramme
+    dtype: Boolean
+    period: Day
+rules:
+  - name: programme_establishment_formalities_satisfied
+    kind: derived
+    entity: WelfareProgramme
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 101(1)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/101
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          minister_approved_and_established_programme
+          and programme_established_by_written_notice
+          and programme_purpose_is_granting_special_assistance
+  - name: programme_msd_administration_requirement_satisfied
+    kind: derived
+    entity: WelfareProgramme
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 101(2)(a)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/101
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          not programme_approved_and_established_under_subsection_1
+          or programme_administered_by_msd
+  - name: optional_benefit_treatment_specification_requirement_satisfied
+    kind: derived
+    entity: WelfareProgramme
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 101(2)(b)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/101
+              excerpt: any specified provision of this Act
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/101
+              excerpt: any specified class or classes of person
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          not programme_elects_application_as_if_assistance_were_a_benefit
+          or (
+            programme_specifies_act_provision
+            and programme_specifies_person_class_or_classes
+          )
+  - name: special_assistance_notice_is_secondary_legislation
+    kind: derived
+    entity: SpecialAssistanceProgrammeNotice
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 101(4)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/101
+              excerpt: A notice under this section is secondary legislation
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          true
