@@ -1,0 +1,105 @@
+- name: before_commencement
+  period:
+    period_kind: custom
+    name: commencement_boundary
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/66#input.weekly_rate_under_regulation_62_1: 2
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_b
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_d
+    : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_amount_before_minimum_payment_rule: 0
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_temporary_additional_support_after_overrides: 0
+- name: commencement_and_halved_amount_exactly_one_dollar
+  period:
+    period_kind: custom
+    name: commencement_boundary
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/66#input.weekly_rate_under_regulation_62_1: 2
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_b
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_d
+    : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_amount_before_minimum_payment_rule: 1
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_temporary_additional_support_after_overrides: 1
+- name: neither_ineligible_partner_category
+  period:
+    period_kind: custom
+    name: week
+    start: '2018-11-26'
+    end: '2018-12-02'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/66#input.weekly_rate_under_regulation_62_1: 2
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_b
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_d
+    : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_amount_before_minimum_payment_rule: 2
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_temporary_additional_support_after_overrides: 2
+- name: paragraph_d_independently_triggers_halving
+  period:
+    period_kind: custom
+    name: week
+    start: '2018-11-26'
+    end: '2018-12-02'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/66#input.weekly_rate_under_regulation_62_1: 2
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_b
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_d
+    : true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_amount_before_minimum_payment_rule: 1
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_temporary_additional_support_after_overrides: 1
+- name: ordinary_amount_below_one_dollar
+  period:
+    period_kind: custom
+    name: week
+    start: '2018-11-26'
+    end: '2018-12-02'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/66#input.weekly_rate_under_regulation_62_1: 0.99
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_b
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_d
+    : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_amount_before_minimum_payment_rule: 0.99
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_temporary_additional_support_after_overrides: 0
+- name: ordinary_amount_exactly_one_dollar
+  period:
+    period_kind: custom
+    name: week
+    start: '2018-11-26'
+    end: '2018-12-02'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/66#input.weekly_rate_under_regulation_62_1: 1
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_b
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_d
+    : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_amount_before_minimum_payment_rule: 1
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_temporary_additional_support_after_overrides: 1
+- name: nil_rule_overrides_halving
+  period:
+    period_kind: custom
+    name: week
+    start: '2018-11-26'
+    end: '2018-12-02'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/66#input.weekly_rate_under_regulation_62_1: 1.98
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_b
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/66#input.spouse_or_partner_of_person_ineligible_under_regulation_59_3_d
+    : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_amount_before_minimum_payment_rule: 0.99
+    nz:regulations/regulation/public/2018/0202/regulation/66#weekly_temporary_additional_support_after_overrides: 0
