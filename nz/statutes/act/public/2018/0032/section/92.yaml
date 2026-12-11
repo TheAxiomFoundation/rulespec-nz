@@ -1,0 +1,53 @@
+format: rulespec/v1
+module:
+  summary: |-
+    A deceased person meets the criteria in this section if—
+    the person is not a child; and
+    the person’s funeral expenses cannot be paid from the person’s assessable estate before the payment of any other debts.
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/92
+    source_sha256: 5f1f86bf9a34413803cf06dbdc95c7089e0efed0ec74e3076221c3585342693f
+  proof_validation:
+    required: true
+imports:
+  - nz:statutes/act/public/2018/0032/section/75#commencement_indicator
+inputs:
+  - name: person_is_deceased
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: person_is_child
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: funeral_expenses_cannot_be_paid_from_assessable_estate_before_other_debts
+    entity: Person
+    dtype: Boolean
+    period: Day
+rules:
+  - name: deceased_person_meets_funeral_expense_criteria
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 92
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/92
+          - path: versions[0].formula
+            kind: import
+            import:
+              target: nz:statutes/act/public/2018/0032/section/75#commencement_indicator
+              output: commencement_indicator
+              hash: sha256:1b6f7f00263e706f7ec56e8d429a7b24afe1862bb7a31626e167928ff7e374e8
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          commencement_indicator == 1
+          and person_is_deceased
+          and not person_is_child
+          and funeral_expenses_cannot_be_paid_from_assessable_estate_before_other_debts
