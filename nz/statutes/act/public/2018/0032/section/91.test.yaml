@@ -1,0 +1,182 @@
+- name: day_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input: {}
+  output:
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: not_holds
+- name: commencement_day_qualifying_child
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: false
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_child_liable_in_law_to_maintain: true
+    ? nz:statutes/act/public/2018/0032/section/91#input.survived_by_other_dependent_child_aged_sixteen_or_seventeen_of_whom_person_was_parent
+    : false
+    nz:statutes/act/public/2018/0032/section/91#input.funeral_expenses: 4000
+    nz:statutes/act/public/2018/0032/section/91#input.assessable_estate_before_other_debts: 1000
+  output:
+    nz:statutes/act/public/2018/0032/section/91#qualifying_survivor_exists: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 0
+    nz:statutes/act/public/2018/0032/section/91#resources_available_for_funeral: 1000
+    nz:statutes/act/public/2018/0032/section/91#funeral_expenses_exceed_available_resources: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_income_test_met: holds
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: holds
+- name: person_not_deceased
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.person_is_deceased: false
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: false
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_child_liable_in_law_to_maintain: true
+    ? nz:statutes/act/public/2018/0032/section/91#input.survived_by_other_dependent_child_aged_sixteen_or_seventeen_of_whom_person_was_parent
+    : false
+    nz:statutes/act/public/2018/0032/section/91#input.funeral_expenses: 4000
+    nz:statutes/act/public/2018/0032/section/91#input.assessable_estate_before_other_debts: 1000
+  output:
+    nz:statutes/act/public/2018/0032/section/91#qualifying_survivor_exists: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 0
+    nz:statutes/act/public/2018/0032/section/91#resources_available_for_funeral: 1000
+    nz:statutes/act/public/2018/0032/section/91#funeral_expenses_exceed_available_resources: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_income_test_met: holds
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: not_holds
+- name: no_qualifying_survivor
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: false
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_child_liable_in_law_to_maintain: false
+    ? nz:statutes/act/public/2018/0032/section/91#input.survived_by_other_dependent_child_aged_sixteen_or_seventeen_of_whom_person_was_parent
+    : false
+    nz:statutes/act/public/2018/0032/section/91#input.funeral_expenses: 4000
+    nz:statutes/act/public/2018/0032/section/91#input.assessable_estate_before_other_debts: 1000
+  output:
+    nz:statutes/act/public/2018/0032/section/91#qualifying_survivor_exists: not_holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 0
+    nz:statutes/act/public/2018/0032/section/91#resources_available_for_funeral: 1000
+    nz:statutes/act/public/2018/0032/section/91#funeral_expenses_exceed_available_resources: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_income_test_met: holds
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: not_holds
+- name: funeral_expenses_exactly_covered
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: false
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_child_liable_in_law_to_maintain: true
+    ? nz:statutes/act/public/2018/0032/section/91#input.survived_by_other_dependent_child_aged_sixteen_or_seventeen_of_whom_person_was_parent
+    : false
+    nz:statutes/act/public/2018/0032/section/91#input.funeral_expenses: 1000
+    nz:statutes/act/public/2018/0032/section/91#input.assessable_estate_before_other_debts: 1000
+  output:
+    nz:statutes/act/public/2018/0032/section/91#qualifying_survivor_exists: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 0
+    nz:statutes/act/public/2018/0032/section/91#resources_available_for_funeral: 1000
+    nz:statutes/act/public/2018/0032/section/91#funeral_expenses_exceed_available_resources: not_holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_income_test_met: holds
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: not_holds
+- name: other_dependent_child_of_deceased_aged_sixteen_or_seventeen
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: false
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_child_liable_in_law_to_maintain: false
+    ? nz:statutes/act/public/2018/0032/section/91#input.survived_by_other_dependent_child_aged_sixteen_or_seventeen_of_whom_person_was_parent
+    : true
+    nz:statutes/act/public/2018/0032/section/91#input.funeral_expenses: 4000
+    nz:statutes/act/public/2018/0032/section/91#input.assessable_estate_before_other_debts: 1000
+  output:
+    nz:statutes/act/public/2018/0032/section/91#qualifying_survivor_exists: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 0
+    nz:statutes/act/public/2018/0032/section/91#resources_available_for_funeral: 1000
+    nz:statutes/act/public/2018/0032/section/91#funeral_expenses_exceed_available_resources: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_income_test_met: holds
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: holds
+- name: spouse_income_below_limit_with_asset_excess
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: true
+    nz:statutes/act/public/2018/0032/section/91#input.funeral_expenses: 4000
+    nz:statutes/act/public/2018/0032/section/91#input.assessable_estate_before_other_debts: 1000
+    nz:statutes/act/public/2018/0032/section/91#input.surviving_spouse_or_partner_assets_other_than_non_assessable_assets: 3000
+    nz:statutes/act/public/2018/0032/section/91#input.asset_allowance_under_schedule_5_part_1_clause_2: 2000
+    nz:statutes/act/public/2018/0032/section/91#input.surviving_spouse_or_partner_annual_income: 5000
+    nz:statutes/act/public/2018/0032/section/91#input.appropriate_amount_under_schedule_5_part_2: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/91#qualifying_survivor_exists: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 1000
+    nz:statutes/act/public/2018/0032/section/91#resources_available_for_funeral: 2000
+    nz:statutes/act/public/2018/0032/section/91#funeral_expenses_exceed_available_resources: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_income_test_met: holds
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: holds
+- name: spouse_income_exactly_at_limit
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: true
+    nz:statutes/act/public/2018/0032/section/91#input.funeral_expenses: 4000
+    nz:statutes/act/public/2018/0032/section/91#input.assessable_estate_before_other_debts: 1000
+    nz:statutes/act/public/2018/0032/section/91#input.surviving_spouse_or_partner_assets_other_than_non_assessable_assets: 3000
+    nz:statutes/act/public/2018/0032/section/91#input.asset_allowance_under_schedule_5_part_1_clause_2: 2000
+    nz:statutes/act/public/2018/0032/section/91#input.surviving_spouse_or_partner_annual_income: 5200
+    nz:statutes/act/public/2018/0032/section/91#input.appropriate_amount_under_schedule_5_part_2: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/91#qualifying_survivor_exists: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 1000
+    nz:statutes/act/public/2018/0032/section/91#resources_available_for_funeral: 2000
+    nz:statutes/act/public/2018/0032/section/91#funeral_expenses_exceed_available_resources: holds
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_income_test_met: not_holds
+    nz:statutes/act/public/2018/0032/section/91#deceased_person_meets_funeral_grant_criteria: not_holds
+- name: spouse_assets_below_allowance
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: true
+    nz:statutes/act/public/2018/0032/section/91#input.surviving_spouse_or_partner_assets_other_than_non_assessable_assets: 1000
+    nz:statutes/act/public/2018/0032/section/91#input.asset_allowance_under_schedule_5_part_1_clause_2: 2000
+  output:
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 0
+- name: spouse_assets_equal_allowance
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/91#input.survived_by_spouse_or_partner: true
+    nz:statutes/act/public/2018/0032/section/91#input.surviving_spouse_or_partner_assets_other_than_non_assessable_assets: 2000
+    nz:statutes/act/public/2018/0032/section/91#input.asset_allowance_under_schedule_5_part_1_clause_2: 2000
+  output:
+    nz:statutes/act/public/2018/0032/section/91#surviving_spouse_or_partner_assessable_asset_excess: 0
