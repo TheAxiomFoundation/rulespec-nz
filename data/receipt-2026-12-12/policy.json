@@ -1,0 +1,63 @@
+{
+  "schema": "receipt-policy/v1",
+  "name": "RuleSpec NZ, 2026-12-12",
+  "anchor_set_sha256": "499d42782772a5238a5a2a9269cba290f9280b3300c10344da24bb8a75b84d7e",
+  "chain": {
+    "manifest_relative": "data/receipt-2026-12-12/releases/manifests",
+    "state_relative": "data/receipt-2026-12-12/journal.jsonl",
+    "prefix_relative": "data/receipt-2026-12-12/prefix.json",
+    "anchor_relative": "data/receipt-2026-12-12/releases/anchors",
+    "release_root_relative": "data/receipt-2026-12-12/releases",
+    "schema_version": "axiom_rulespec_corpus_release_v1",
+    "producer_public_key_filename": "corpus-custody-ed25519.pub",
+    "producer_spki_sha256": "f703c8d871f444cd40a7871d4de066f263aba46abb6ee99003378bb102859f07",
+    "anchors": {
+      "freetsa": {
+        "filename": "freetsa-root-2016.pem",
+        "pem_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+        "policy_oid": "1.2.3.4.1",
+        "signer_certificate_sha256": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc",
+        "signer_spki_sha256": "fa02bd555e3e483d62b4e70be6218692068d2b0b0a7525db58dcbf2901cdb072"
+      },
+      "digicert": {
+        "filename": "digicert-trusted-root-g4.pem",
+        "pem_sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+        "policy_oid": "2.16.840.1.114412.7.1",
+        "signer_certificate_sha256": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc",
+        "signer_spki_sha256": "753596b60a629061144cbd312017bbfb77510eac20b7eadc5fafb7cabe142fd5"
+      }
+    }
+  },
+  "corpus": {
+    "schema_version": "axiom/rulespec-corpus-journal/v1",
+    "content_roots": [
+      "nz"
+    ],
+    "content_suffixes": [
+      ".yaml"
+    ],
+    "required_attested_paths": [
+      ".axiom/encoding-manifests/nz/regulations/regulation/public/2018/0202/regulation/55.json",
+      ".axiom/encoding-manifests/nz/statutes/act/public/2018/0032/section/75.json",
+      ".axiom/repository-structure.yaml",
+      ".axiom/toolchain.toml",
+      ".axiom/workflow-toolchain.toml",
+      ".github/workflows/repository-checks.yml",
+      "data/receipt-2026-12-12/source.json",
+      "known-missing-money-atoms.yaml",
+      "known-validation-gaps.yaml"
+    ],
+    "accepted_gate_tiers": [
+      "ci-attested"
+    ],
+    "required_gates": [
+      "ci/repository-checks/148327299981",
+      "ci/repository-checks/148327300606",
+      "ci/repository-checks/148327300643",
+      "ci/repository-checks/148327300765",
+      "ci/repository-checks/148327454168",
+      "ci/repository-checks/148353340290",
+      "ci/repository-checks/148353343172"
+    ]
+  }
+}
