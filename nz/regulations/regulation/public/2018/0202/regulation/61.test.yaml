@@ -1,0 +1,80 @@
+- name: application_requirements_satisfied
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_completed_in_writing_by_or_on_behalf_of_applicant
+    : true
+    nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_provided_by_msd: true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_assess_eligibility
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_determine_rate
+    : true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/61#temporary_additional_support_application_requirements_satisfied: holds
+- name: written_completion_requirement_not_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_completed_in_writing_by_or_on_behalf_of_applicant
+    : false
+    nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_provided_by_msd: true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_assess_eligibility
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_determine_rate
+    : true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/61#temporary_additional_support_application_requirements_satisfied: not_holds
+- name: form_not_provided_by_msd
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_completed_in_writing_by_or_on_behalf_of_applicant
+    : true
+    nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_provided_by_msd: false
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_assess_eligibility
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_determine_rate
+    : true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/61#temporary_additional_support_application_requirements_satisfied: not_holds
+- name: eligibility_information_missing
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_completed_in_writing_by_or_on_behalf_of_applicant
+    : true
+    nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_provided_by_msd: true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_assess_eligibility
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_determine_rate
+    : true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/61#temporary_additional_support_application_requirements_satisfied: not_holds
+- name: rate_information_missing
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_completed_in_writing_by_or_on_behalf_of_applicant
+    : true
+    nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_provided_by_msd: true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_assess_eligibility
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/61#input.application_form_contains_information_needed_to_determine_rate
+    : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/61#temporary_additional_support_application_requirements_satisfied: not_holds
