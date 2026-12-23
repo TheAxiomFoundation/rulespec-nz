@@ -1,0 +1,186 @@
+format: rulespec/v1
+module:
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/346
+    source_sha256: a4ee8d720a1ae04981fc3b5a91637b27616b6efd4901d3e7843c8857f1238cc3
+  proof_validation:
+    required: true
+  summary: If an instalment of a benefit is payable after the beneficiary’s death,
+    it may be paid on application to the surviving spouse or partner. If there is
+    no surviving spouse or partner but there is a surviving dependent child, it may,
+    on application by the child's carer, be paid to that carer or another person appointed
+    by MSD, for that child and any other surviving dependent children. If both the
+    instalment and beneficiary were subject to money management, payment may follow
+    the manner applicable had the beneficiary lived and neither been subject to money
+    management. In any other case, payment may follow the manner applicable had the
+    beneficiary lived.
+rules:
+- name: death_instalment_commencement_indicator
+  kind: parameter
+  dtype: Integer
+  source: Social Security Act 2018, section 2
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].effective_from
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "0"
+  - effective_from: '2018-11-26'
+    formula: "1"
+- name: instalment_may_be_paid_to_surviving_spouse_or_partner
+  kind: derived
+  entity: Payment
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 346(a)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/346
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'death_instalment_commencement_indicator == 1
+
+      and benefit_instalment_payable_after_beneficiary_death
+
+      and beneficiary_has_surviving_spouse_or_partner
+
+      and surviving_spouse_or_partner_applied'
+- name: instalment_may_be_paid_to_carer_or_msd_appointee_for_surviving_dependent_children
+  kind: derived
+  entity: Payment
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 346(b)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/346
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'death_instalment_commencement_indicator == 1
+
+      and benefit_instalment_payable_after_beneficiary_death
+
+      and not beneficiary_has_surviving_spouse_or_partner
+
+      and beneficiary_has_surviving_dependent_child
+
+      and surviving_dependent_child_carer_applied'
+- name: instalment_may_be_paid_as_if_alive_without_money_management
+  kind: derived
+  entity: Payment
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 346(ba)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/346
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'death_instalment_commencement_indicator == 1
+
+      and benefit_instalment_payable_after_beneficiary_death
+
+      and instalment_subject_to_money_management
+
+      and beneficiary_subject_to_money_management'
+- name: instalment_may_be_paid_as_if_beneficiary_alive
+  kind: derived
+  entity: Payment
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 346(c)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: default
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/346
+          excerpt: in any other case
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'death_instalment_commencement_indicator == 1
+
+      and benefit_instalment_payable_after_beneficiary_death
+
+      and not instalment_may_be_paid_to_surviving_spouse_or_partner
+
+      and not instalment_may_be_paid_to_carer_or_msd_appointee_for_surviving_dependent_children
+
+      and not instalment_may_be_paid_as_if_alive_without_money_management'
+inputs:
+- name: benefit_instalment_payable_after_beneficiary_death
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: beneficiary_has_surviving_spouse_or_partner
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: surviving_spouse_or_partner_applied
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: beneficiary_has_surviving_dependent_child
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: surviving_dependent_child_carer_applied
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: instalment_subject_to_money_management
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: beneficiary_subject_to_money_management
+  entity: Payment
+  dtype: Boolean
+  period: Day
