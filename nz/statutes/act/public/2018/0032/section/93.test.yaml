@@ -1,0 +1,133 @@
+- name: day_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_child: true
+    nz:statutes/act/public/2018/0032/section/93#input.funeral_expenses: 1500
+    nz:statutes/act/public/2018/0032/section/93#input.assessable_estate_before_other_debts: 500
+    nz:statutes/act/public/2018/0032/section/93#input.combined_assessable_assets_of_persons_liable_to_maintain_at_death: 2500
+    nz:statutes/act/public/2018/0032/section/93#input.asset_exemption_under_clause_2_part_1_schedule_5: 2000
+    nz:statutes/act/public/2018/0032/section/93#input.combined_annual_income_of_persons_liable_to_maintain_at_death: 5000
+    nz:statutes/act/public/2018/0032/section/93#input.appropriate_amount_under_part_2_schedule_5: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/93#maintenance_assets_excess: 500
+    nz:statutes/act/public/2018/0032/section/93#maintenance_annual_income_limit: 5200
+    nz:statutes/act/public/2018/0032/section/93#deceased_child_meets_funeral_expense_criteria: not_holds
+- name: commencement_day_all_conditions_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_child: true
+    nz:statutes/act/public/2018/0032/section/93#input.funeral_expenses: 1500
+    nz:statutes/act/public/2018/0032/section/93#input.assessable_estate_before_other_debts: 500
+    nz:statutes/act/public/2018/0032/section/93#input.combined_assessable_assets_of_persons_liable_to_maintain_at_death: 2500
+    nz:statutes/act/public/2018/0032/section/93#input.asset_exemption_under_clause_2_part_1_schedule_5: 2000
+    nz:statutes/act/public/2018/0032/section/93#input.combined_annual_income_of_persons_liable_to_maintain_at_death: 5000
+    nz:statutes/act/public/2018/0032/section/93#input.appropriate_amount_under_part_2_schedule_5: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/93#maintenance_assets_excess: 500
+    nz:statutes/act/public/2018/0032/section/93#maintenance_annual_income_limit: 5200
+    nz:statutes/act/public/2018/0032/section/93#deceased_child_meets_funeral_expense_criteria: holds
+- name: person_not_deceased
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_deceased: false
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_child: true
+    nz:statutes/act/public/2018/0032/section/93#input.funeral_expenses: 1500
+    nz:statutes/act/public/2018/0032/section/93#input.assessable_estate_before_other_debts: 500
+    nz:statutes/act/public/2018/0032/section/93#input.combined_assessable_assets_of_persons_liable_to_maintain_at_death: 2500
+    nz:statutes/act/public/2018/0032/section/93#input.asset_exemption_under_clause_2_part_1_schedule_5: 2000
+    nz:statutes/act/public/2018/0032/section/93#input.combined_annual_income_of_persons_liable_to_maintain_at_death: 5000
+    nz:statutes/act/public/2018/0032/section/93#input.appropriate_amount_under_part_2_schedule_5: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/93#maintenance_assets_excess: 500
+    nz:statutes/act/public/2018/0032/section/93#maintenance_annual_income_limit: 5200
+    nz:statutes/act/public/2018/0032/section/93#deceased_child_meets_funeral_expense_criteria: not_holds
+- name: deceased_person_not_child
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_child: false
+    nz:statutes/act/public/2018/0032/section/93#input.funeral_expenses: 1500
+    nz:statutes/act/public/2018/0032/section/93#input.assessable_estate_before_other_debts: 500
+    nz:statutes/act/public/2018/0032/section/93#input.combined_assessable_assets_of_persons_liable_to_maintain_at_death: 2500
+    nz:statutes/act/public/2018/0032/section/93#input.asset_exemption_under_clause_2_part_1_schedule_5: 2000
+    nz:statutes/act/public/2018/0032/section/93#input.combined_annual_income_of_persons_liable_to_maintain_at_death: 5000
+    nz:statutes/act/public/2018/0032/section/93#input.appropriate_amount_under_part_2_schedule_5: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/93#maintenance_assets_excess: 500
+    nz:statutes/act/public/2018/0032/section/93#maintenance_annual_income_limit: 5200
+    nz:statutes/act/public/2018/0032/section/93#deceased_child_meets_funeral_expense_criteria: not_holds
+- name: expenses_exactly_payable_from_available_resources
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_child: true
+    nz:statutes/act/public/2018/0032/section/93#input.funeral_expenses: 1000
+    nz:statutes/act/public/2018/0032/section/93#input.assessable_estate_before_other_debts: 500
+    nz:statutes/act/public/2018/0032/section/93#input.combined_assessable_assets_of_persons_liable_to_maintain_at_death: 2500
+    nz:statutes/act/public/2018/0032/section/93#input.asset_exemption_under_clause_2_part_1_schedule_5: 2000
+    nz:statutes/act/public/2018/0032/section/93#input.combined_annual_income_of_persons_liable_to_maintain_at_death: 5000
+    nz:statutes/act/public/2018/0032/section/93#input.appropriate_amount_under_part_2_schedule_5: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/93#maintenance_assets_excess: 500
+    nz:statutes/act/public/2018/0032/section/93#maintenance_annual_income_limit: 5200
+    nz:statutes/act/public/2018/0032/section/93#deceased_child_meets_funeral_expense_criteria: not_holds
+- name: annual_income_exactly_at_limit
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_child: true
+    nz:statutes/act/public/2018/0032/section/93#input.funeral_expenses: 1500
+    nz:statutes/act/public/2018/0032/section/93#input.assessable_estate_before_other_debts: 500
+    nz:statutes/act/public/2018/0032/section/93#input.combined_assessable_assets_of_persons_liable_to_maintain_at_death: 2500
+    nz:statutes/act/public/2018/0032/section/93#input.asset_exemption_under_clause_2_part_1_schedule_5: 2000
+    nz:statutes/act/public/2018/0032/section/93#input.combined_annual_income_of_persons_liable_to_maintain_at_death: 5200
+    nz:statutes/act/public/2018/0032/section/93#input.appropriate_amount_under_part_2_schedule_5: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/93#maintenance_assets_excess: 500
+    nz:statutes/act/public/2018/0032/section/93#maintenance_annual_income_limit: 5200
+    nz:statutes/act/public/2018/0032/section/93#deceased_child_meets_funeral_expense_criteria: not_holds
+- name: assets_below_exemption_do_not_offset_estate
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/93#input.person_is_child: true
+    nz:statutes/act/public/2018/0032/section/93#input.funeral_expenses: 500
+    nz:statutes/act/public/2018/0032/section/93#input.assessable_estate_before_other_debts: 500
+    nz:statutes/act/public/2018/0032/section/93#input.combined_assessable_assets_of_persons_liable_to_maintain_at_death: 1500
+    nz:statutes/act/public/2018/0032/section/93#input.asset_exemption_under_clause_2_part_1_schedule_5: 2000
+    nz:statutes/act/public/2018/0032/section/93#input.combined_annual_income_of_persons_liable_to_maintain_at_death: 5000
+    nz:statutes/act/public/2018/0032/section/93#input.appropriate_amount_under_part_2_schedule_5: 100
+  output:
+    nz:statutes/act/public/2018/0032/section/93#maintenance_assets_excess: 0
+    nz:statutes/act/public/2018/0032/section/93#maintenance_annual_income_limit: 5200
+    nz:statutes/act/public/2018/0032/section/93#deceased_child_meets_funeral_expense_criteria: not_holds

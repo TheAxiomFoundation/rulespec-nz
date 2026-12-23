@@ -1,0 +1,194 @@
+format: rulespec/v1
+rules:
+- name: funeral_criteria_commencement_indicator
+  kind: parameter
+  dtype: Integer
+  source: Social Security Act 2018, section 2
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].effective_from
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "0"
+  - effective_from: '2018-11-26'
+    formula: "1"
+- name: annual_income_multiplier
+  kind: parameter
+  dtype: Integer
+  source: Social Security Act 2018, section 93(c)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: less than 52 times the appropriate amount in Part 2 of Schedule
+            5
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "52"
+- name: maintenance_assets_excess
+  kind: derived
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+  source: Social Security Act 2018, section 93(b)(ii)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: in excess of the amount in clause 2 of Part 1 of Schedule 5
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: combined assets, other than non-assessable assets
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: who were liable in law to maintain the deceased person on the date
+            of death
+  versions:
+  - effective_from: '0001-01-01'
+    formula: max(0, combined_assessable_assets_of_persons_liable_to_maintain_at_death
+      - asset_exemption_under_clause_2_part_1_schedule_5)
+- name: maintenance_annual_income_limit
+  kind: derived
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+  source: Social Security Act 2018, section 93(c)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: 52 times the appropriate amount in Part 2 of Schedule 5
+  versions:
+  - effective_from: '0001-01-01'
+    formula: annual_income_multiplier * appropriate_amount_under_part_2_schedule_5
+- name: deceased_child_meets_funeral_expense_criteria
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 93
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: A deceased person meets the criteria in this section if
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: the person is a child
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: the person’s funeral expenses cannot be paid from the total of
+      - path: versions[0].formula
+        kind: ordering
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: assessable estate before the payment of any other debts
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: combined annual income
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+          excerpt: less than 52 times the appropriate amount in Part 2 of Schedule
+            5
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'funeral_criteria_commencement_indicator == 1
+
+      and person_is_deceased
+
+      and person_is_child
+
+      and funeral_expenses > assessable_estate_before_other_debts + maintenance_assets_excess
+
+      and combined_annual_income_of_persons_liable_to_maintain_at_death < maintenance_annual_income_limit'
+module:
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/93
+    source_sha256: 087b646a1f54949793a0eca54229fa55de47b5a1703c4cb2ebd5e7f36fbc02a0
+  proof_validation:
+    required: true
+inputs:
+- name: person_is_deceased
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: person_is_child
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: funeral_expenses
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: assessable_estate_before_other_debts
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: combined_assessable_assets_of_persons_liable_to_maintain_at_death
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: asset_exemption_under_clause_2_part_1_schedule_5
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: combined_annual_income_of_persons_liable_to_maintain_at_death
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: appropriate_amount_under_part_2_schedule_5
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
