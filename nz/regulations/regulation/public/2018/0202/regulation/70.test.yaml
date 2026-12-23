@@ -1,0 +1,42 @@
+- name: neither_schedule_exemption
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/70#input.payment_or_income_exempted_by_schedule_8_part_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/70#input.payment_or_income_exempted_by_schedule_8_part_3: false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/70#payment_passes_schedule_8_exclusions_for_regulation_69:
+    - holds
+- name: part_2_exemption_blocks_inclusion
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/70#input.payment_or_income_exempted_by_schedule_8_part_2: true
+      nz:regulations/regulation/public/2018/0202/regulation/70#input.payment_or_income_exempted_by_schedule_8_part_3: false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/70#payment_passes_schedule_8_exclusions_for_regulation_69:
+    - not_holds
+- name: part_3_exemption_blocks_inclusion
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/70#input.payment_or_income_exempted_by_schedule_8_part_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/70#input.payment_or_income_exempted_by_schedule_8_part_3: true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/70#payment_passes_schedule_8_exclusions_for_regulation_69:
+    - not_holds

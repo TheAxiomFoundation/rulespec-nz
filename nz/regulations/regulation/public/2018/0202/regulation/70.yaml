@@ -1,0 +1,43 @@
+format: rulespec/v1
+module:
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/70
+    source_sha256: f5701990ce358ae6da98392c5f40f9c22a56ca39515b17b4f3d6478b0647379b
+  proof_validation:
+    required: true
+  summary: The items referred to in regulation 69 do not include payments and income
+    exempted by Parts 2 and 3 of Schedule 8 .
+  deferred_outputs:
+  - output: nz:regulations/regulation/public/2018/0202/regulation/70#commencement_indicator
+    reason: The supplied release-bound evidence does not establish this regulation's
+      commencement. The review finding quotes the commencement of the Social Security
+      Act 2018, but is expressly not legal authority and does not establish that date
+      for this regulation.
+inputs:
+- name: payment_or_income_exempted_by_schedule_8_part_2
+  entity: Payment
+  dtype: Boolean
+  period: Day
+- name: payment_or_income_exempted_by_schedule_8_part_3
+  entity: Payment
+  dtype: Boolean
+  period: Day
+rules:
+- name: payment_passes_schedule_8_exclusions_for_regulation_69
+  kind: derived
+  entity: Payment
+  dtype: Judgment
+  period: Day
+  source: Social Security Regulations 2018, regulation 70
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/70
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'not payment_or_income_exempted_by_schedule_8_part_2
+
+      and not payment_or_income_exempted_by_schedule_8_part_3'
