@@ -1,0 +1,65 @@
+- name: commencement_day_all_criteria_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_child: false
+    ? nz:statutes/act/public/2018/0032/section/92#input.funeral_expenses_cannot_be_paid_from_assessable_estate_before_other_debts
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/92#deceased_person_meets_funeral_expense_criteria: holds
+- name: person_is_not_deceased
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_deceased: false
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_child: false
+    ? nz:statutes/act/public/2018/0032/section/92#input.funeral_expenses_cannot_be_paid_from_assessable_estate_before_other_debts
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/92#deceased_person_meets_funeral_expense_criteria: not_holds
+- name: deceased_person_is_child
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_child: true
+    ? nz:statutes/act/public/2018/0032/section/92#input.funeral_expenses_cannot_be_paid_from_assessable_estate_before_other_debts
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/92#deceased_person_meets_funeral_expense_criteria: not_holds
+- name: estate_can_pay_funeral_expenses_before_other_debts
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_child: false
+    ? nz:statutes/act/public/2018/0032/section/92#input.funeral_expenses_cannot_be_paid_from_assessable_estate_before_other_debts
+    : false
+  output:
+    nz:statutes/act/public/2018/0032/section/92#deceased_person_meets_funeral_expense_criteria: not_holds
+- name: day_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_deceased: true
+    nz:statutes/act/public/2018/0032/section/92#input.person_is_child: false
+    ? nz:statutes/act/public/2018/0032/section/92#input.funeral_expenses_cannot_be_paid_from_assessable_estate_before_other_debts
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/92#deceased_person_meets_funeral_expense_criteria: not_holds
