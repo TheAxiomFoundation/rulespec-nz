@@ -1,0 +1,123 @@
+- name: listed_recipients_and_unlisted_recipient
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/53#payment_recipient_requirement_satisfied:
+    - not_holds
+    - holds
+    - holds
+    - holds
+    - holds
+- name: child_maintenance_recipient_requires_both_conditions
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: true
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : true
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : true
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: true
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/53#payment_recipient_requirement_satisfied:
+    - holds
+    - not_holds
+    - not_holds
+- name: requirement_does_not_restrict_other_payments
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+    - nz:regulations/regulation/public/2018/0202/regulation/53#input.payment_made_under_section_90: true
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_spouse_partner_or_child_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_estate_of_deceased: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_paid_deceased_funeral_expenses: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_appropriate_funeral_director: false
+      nz:regulations/regulation/public/2018/0202/regulation/53#input.deceased_is_child: false
+      ? nz:regulations/regulation/public/2018/0202/regulation/53#input.recipient_is_parent_or_other_person_liable_to_maintain_child_immediately_before_death
+      : false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/53#payment_recipient_requirement_satisfied:
+    - holds
+    - not_holds
