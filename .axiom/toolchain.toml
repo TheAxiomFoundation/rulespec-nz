@@ -1,4 +1,4 @@
 [toolchain]
 axiom_corpus_release = "nz-rulespec-2026-10-23-amendment-markers"
 axiom_corpus_release_content_sha256 = "4b9ae58eb2fe55dd12d8ee9526c13fff0b75c122251ab4dbcaa40ff04dee7bc2"
-validation_waiver_set_sha256 = "b3dcfd72a0a476cd27600cef9ea2f634e22cf04cd87b80c6f891749ba24ef165"
+validation_waiver_set_sha256 = "0a96a4a6b156e89d476b6fcf635fe99a5c296e09e3ec1029161909664104b679"
