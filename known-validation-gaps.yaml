@@ -6,121 +6,66 @@
 validate_failures:
   nz/policies/common/demographics.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:ffab86cb060fc728b3c84edcd4cef0f1fd8b0fb20e448be1bcdf74086d635f06
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:ffab86cb060fc728b3c84edcd4cef0f1fd8b0fb20e448be1bcdf74086d635f06
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/regulations/acc/earners_levy.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:a6763ffc3cfa08798119213d00e4e685f305fc93df6c3f9e91bb23c25d19f38b
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:a6763ffc3cfa08798119213d00e4e685f305fc93df6c3f9e91bb23c25d19f38b
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/regulations/rma_district_plans/wellington_city/supermarket_zoning.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:f2e7d1a4707d0df70fae9729d6ffbc7438ec8efe7693f188cb35d5d5af855f7c
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/128
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:f2e7d1a4707d0df70fae9729d6ffbc7438ec8efe7693f188cb35d5d5af855f7c
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/128
       owner: '@MaxGhenis'
   nz/statutes/acc/weekly_compensation.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:3d882bd4d84dd328b22b9216525603efdec532da4c9b5671fb005c131f7ad7f0
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:3d882bd4d84dd328b22b9216525603efdec532da4c9b5671fb005c131f7ad7f0
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/statutes/citizenship/by_grant.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:cc7ccd5bb44a7e37eecef870b86de980954efe759f1604e6a0a8fc4f8fc58945
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:cc7ccd5bb44a7e37eecef870b86de980954efe759f1604e6a0a8fc4f8fc58945
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/statutes/common/relationships.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:25a7d861ad32a73848aaf8dd727d9a5f3346c66c814a00e8ab538405bf47eeb7
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:25a7d861ad32a73848aaf8dd727d9a5f3346c66c814a00e8ab538405bf47eeb7
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/statutes/housing_restructuring/income_related_rent.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:1a13446ef42b7ac1011a78863804da4ce96f9fe418113dcadd9164c925fadd7f
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:1a13446ef42b7ac1011a78863804da4ce96f9fe418113dcadd9164c925fadd7f
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/statutes/income_tax/core/income_interfaces.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:e168cc9856798f678e6b4981c86a2ce4e3bc1653a04fd8f4dce3434dd72fb424
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:e168cc9856798f678e6b4981c86a2ce4e3bc1653a04fd8f4dce3434dd72fb424
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/statutes/income_tax/withholding/resident_withholding_tax.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:9306670dbd0e5e28fa5fbab79faee00f2cf0f5e83cafa14703ba216d0f6f1a0f
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:9306670dbd0e5e28fa5fbab79faee00f2cf0f5e83cafa14703ba216d0f6f1a0f
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/statutes/pae_ora/health_services.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:fdc4bfc56bc664ddf93cd78d9830a29e7ac997d79faf28882ecc9d4d45b0a9fc
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:fdc4bfc56bc664ddf93cd78d9830a29e7ac997d79faf28882ecc9d4d45b0a9fc
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
       owner: '@MaxGhenis'
   nz/statutes/social_security/winter_energy_payment/core.yaml:
     active:
-      expires: '2027-01-03'
-      fingerprint: sha256:f696b694ee7fd5b8ef6d3e0cf32084efc4b108d9e8afeb70e84f24ff3054ec35
-      issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
-      owner: '@MaxGhenis'
-    pending:
       expires: '2027-03-21'
       fingerprint: sha256:f696b694ee7fd5b8ef6d3e0cf32084efc4b108d9e8afeb70e84f24ff3054ec35
       issue: https://github.com/TheAxiomFoundation/rulespec-nz/issues/68
