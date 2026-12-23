@@ -1,0 +1,101 @@
+- name: payment_obligation_scope_and_each_contrary_provision
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: false
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: false
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: false
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: false
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: true
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: false
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: true
+  output:
+    nz:statutes/act/public/2018/0032/section/340#msd_payment_manner_obligation_applies:
+    - holds
+    - not_holds
+    - not_holds
+    - not_holds
+    - not_holds
+    - not_holds
+- name: determined_manner_compliance_and_override
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.msd_determined_payment_manner: electronic
+        transfer
+      nz:statutes/act/public/2018/0032/section/340#input.actual_payment_manner: electronic
+        transfer
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.msd_determined_payment_manner: electronic
+        transfer
+      nz:statutes/act/public/2018/0032/section/340#input.actual_payment_manner: cash
+    - nz:statutes/act/public/2018/0032/section/340#input.payment_is_all_or_part_of_benefit_instalment: true
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_340A_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_provision_under_section_341_applies: false
+      nz:statutes/act/public/2018/0032/section/340#input.contrary_payment_regulations_under_section_442_apply: false
+      nz:statutes/act/public/2018/0032/section/340#input.other_contrary_payment_provision_in_act_or_regulations_applies: true
+      nz:statutes/act/public/2018/0032/section/340#input.msd_determined_payment_manner: electronic
+        transfer
+      nz:statutes/act/public/2018/0032/section/340#input.actual_payment_manner: cash
+  output:
+    nz:statutes/act/public/2018/0032/section/340#msd_payment_manner_obligation_applies:
+    - holds
+    - holds
+    - not_holds
+    nz:statutes/act/public/2018/0032/section/340#msd_payment_manner_requirement_satisfied:
+    - holds
+    - not_holds
+    - holds
+- name: determination_review_and_appeal_routes
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  output:
+    nz:statutes/act/public/2018/0032/section/340#payment_manner_determination_review_available_under_subpart_3: holds
+    nz:statutes/act/public/2018/0032/section/340#payment_manner_determination_review_available_under_part_7: not_holds
+    nz:statutes/act/public/2018/0032/section/340#payment_manner_determination_appeal_available_under_part_7: not_holds
