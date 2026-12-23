@@ -1,0 +1,190 @@
+- name: commencement_day_school_attendance
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: holds
+- name: day_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: not_holds
+- name: younger_child
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 17
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: not_holds
+- name: older_child
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 19
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: not_holds
+- name: financially_independent_child
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: not_holds
+- name: neither_school_nor_tertiary_attendance
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: not_holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: not_holds
+- name: tertiary_attendance_without_school_attendance
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: true
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: holds
+- name: outside_msd_determined_period
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: false
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: not_holds
+- name: statutory_last_pay_day
+  period:
+    period_kind: custom
+    name: day
+    start: '2019-01-02'
+    end: '2019-01-02'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : true
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: holds
+- name: after_statutory_last_pay_day
+  period:
+    period_kind: custom
+    name: day
+    start: '2019-01-03'
+    end: '2019-01-03'
+  input:
+    nz:statutes/act/public/2018/0032/section/103#input.age: 18
+    nz:statutes/act/public/2018/0032/section/103#input.financially_independent: false
+    nz:statutes/act/public/2018/0032/section/103#input.attending_school: true
+    nz:statutes/act/public/2018/0032/section/103#input.attending_tertiary_educational_establishment: false
+    nz:statutes/act/public/2018/0032/section/103#input.day_within_msd_determined_period: true
+    ? nz:statutes/act/public/2018/0032/section/103#input.day_not_later_than_pay_day_immediately_after_end_of_year_child_turns_eighteen
+    : false
+  output:
+    nz:statutes/act/public/2018/0032/section/103#child_extension_applies: holds
+    nz:statutes/act/public/2018/0032/section/103#orphan_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#unsupported_child_benefit_may_be_granted_or_continued: not_holds
+    nz:statutes/act/public/2018/0032/section/103#other_benefit_may_include_child_at_dependent_child_rate: not_holds
