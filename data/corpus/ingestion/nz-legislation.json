@@ -26,7 +26,7 @@
       "discovered_works": 20973,
       "raw_xml_files": 20971,
       "failed_downloads": 2,
-      "local_raw_xml_path": "/Users/maxghenis/_axiom-worktrees/nz-legislation-api-downloads/2026-06-16-pco-latest/xml"
+      "local_raw_xml_path": "/Volumes/WorktreeArchives/old-folders/4/tree/2026-06-16-pco-latest/xml"
     },
     "blockers_observed_on_2026_06_16": [
       "api.legislation.govt.nz/v0/works returns 401 without an API key",
@@ -46,7 +46,7 @@
       "regulation": 127567,
       "rulemaking": 153574
     },
-    "local_corpus_path": "/Users/maxghenis/_axiom-worktrees/nz-legislation-api-downloads/2026-06-16-pco-latest/corpus-d7c53d2",
+    "local_corpus_path": "/Volumes/WorktreeArchives/old-folders/4/tree/2026-06-16-pco-latest/corpus-d7c53d2",
     "tax_benefit_locator_path": "data/corpus/inventory/nz/tax-benefit-pco-locators.json"
   },
   "extraction_command_template": "uv run axiom-corpus extract-nz-legislation --base data/corpus --version <run-id> --source-dir <path-to-pco-xml> --source-pattern '**/*.xml' --as-of <YYYY-MM-DD> --expression-date <YYYY-MM-DD>",
