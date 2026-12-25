@@ -1,0 +1,140 @@
+format: rulespec/v1
+module:
+  summary: |-
+    This section applies in respect of an applicant for temporary additional support if MSD is at any time satisfied that a person who is the applicant, or the applicant’s spouse or partner, has—
+    arranged that person’s financial affairs in order to qualify for temporary additional support; or
+    failed to take reasonable steps to reduce that person’s costs or increase that person’s chargeable income; or
+    failed to take all necessary steps to obtain any assistance towards that person’s essential costs from any other source from which that person may be entitled to assistance.
+    If this section applies, MSD may refuse to grant support, grant support at a reduced rate, reduce the rate of support already granted, or cancel support already granted.
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/97
+    source_sha256: 8b778677881dbaa7757d8c1d7f3d71c248929d9d800fb57153352b9ff8930ad9
+  proof_validation:
+    required: true
+imports:
+  - nz:statutes/act/public/2018/0032/section/75#commencement_indicator
+inputs:
+  - name: is_applicant_for_temporary_additional_support
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+    description: MSD is at any time satisfied that the applicant or the applicant's spouse or partner failed to take all necessary steps to obtain assistance towards that same person's essential costs from another source from which that person may be entitled to assistance. Failure to pursue assistance with no possible entitlement does not satisfy this fact.
+    entity: Person
+    dtype: Boolean
+    period: Day
+  - name: temporary_additional_support_already_granted
+    entity: Person
+    dtype: Boolean
+    period: Day
+rules:
+  - name: temporary_additional_support_discretion_applies
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 97(1)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/97
+              excerpt: from any other source from which that person may be entitled to assistance
+          - path: versions[0].formula
+            kind: import
+            import:
+              target: nz:statutes/act/public/2018/0032/section/75#commencement_indicator
+              output: commencement_indicator
+              hash: sha256:1b6f7f00263e706f7ec56e8d429a7b24afe1862bb7a31626e167928ff7e374e8
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          commencement_indicator == 1
+          and is_applicant_for_temporary_additional_support
+          and (
+            msd_satisfied_applicant_or_partner_arranged_financial_affairs_to_qualify
+            or msd_satisfied_applicant_or_partner_failed_reasonable_steps_to_reduce_costs_or_increase_chargeable_income
+            or msd_satisfied_applicant_or_partner_failed_necessary_steps_to_obtain_essential_cost_assistance_from_source_with_possible_entitlement
+          )
+  - name: temporary_additional_support_may_be_refused
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 97(2)(a)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/97
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          temporary_additional_support_discretion_applies
+          and is_applicant_for_temporary_additional_support
+  - name: temporary_additional_support_may_be_granted_at_reduced_rate
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 97(2)(b)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/97
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          temporary_additional_support_discretion_applies
+          and is_applicant_for_temporary_additional_support
+  - name: granted_temporary_additional_support_rate_may_be_reduced
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 97(2)(c)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/97
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          temporary_additional_support_discretion_applies
+          and temporary_additional_support_already_granted
+  - name: granted_temporary_additional_support_may_be_cancelled
+    kind: derived
+    entity: Person
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 97(2)(d)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/97
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          temporary_additional_support_discretion_applies
+          and temporary_additional_support_already_granted
