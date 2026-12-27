@@ -1,0 +1,110 @@
+format: rulespec/v1
+module:
+  summary: |-
+    All or part of an instalment of a benefit is paid to, or on account of, the beneficiary personally, or, if MSD for good cause directs,—
+    a
+    to, or on account of, some other person authorised by the beneficiary; or
+    b
+    for a beneficiary who lacks sufficient capacity in law, to a person appointed by MSD for the purpose of receiving it; or
+    c
+    with or without the consent of the beneficiary—
+    i
+    to a person in payment of the beneficiary’s lawful debts or other liabilities:
+    ii
+    to, or for the benefit of, the spouse or partner of the beneficiary or a dependent child or children of the beneficiary.
+    Subsection (1) is subject to contrary provisions in, or in regulations made under, this Act.
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/339
+    source_sha256: d908c3ba56419005b2b9eca9414f2541b2fcf1d33de5cc55afc28d7237830963
+  proof_validation:
+    required: true
+inputs:
+  - name: payment_is_all_or_part_of_benefit_instalment
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: payment_is_to_or_on_account_of_beneficiary_personally
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: msd_directs_this_recipient_payment
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: msd_has_good_cause_for_this_direction
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: beneficiary_lacks_sufficient_capacity_in_law
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: payment_is_to_person_appointed_by_msd_to_receive_it
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: payment_is_to_or_for_benefit_of_beneficiary_dependent_children
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: contrary_provisions_displace_this_recipient_permission_under_subsection_2
+    entity: Payment
+    dtype: Boolean
+    period: Day
+rules:
+  - name: benefit_instalment_recipient_payment_permitted
+    kind: derived
+    entity: Payment
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 339(1)–(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: default
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/339
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/339
+          - path: versions[0].formula
+            kind: exception
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/339
+              excerpt: Subsection (1) is subject to contrary provisions in, or in regulations made under, this Act
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          payment_is_all_or_part_of_benefit_instalment
+          and not contrary_provisions_displace_this_recipient_permission_under_subsection_2
+          and (
+            payment_is_to_or_on_account_of_beneficiary_personally
+            or (
+              msd_directs_this_recipient_payment
+              and msd_has_good_cause_for_this_direction
+              and (
+                payment_is_to_or_on_account_of_other_person_authorised_by_beneficiary
+                or (
+                  beneficiary_lacks_sufficient_capacity_in_law
+                  and payment_is_to_person_appointed_by_msd_to_receive_it
+                )
+                or payment_is_to_person_for_beneficiary_lawful_debts_or_liabilities
+                or payment_is_to_or_for_benefit_of_beneficiary_spouse_or_partner
+                or payment_is_to_or_for_benefit_of_beneficiary_dependent_children
+              )
+            )
+          )
