@@ -1,0 +1,200 @@
+- name: day_before_commencement
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-25'
+    end: '2018-11-25'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: true
+  output:
+    nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_to_surviving_spouse_or_partner:
+    - not_holds
+- name: commencement_day
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: true
+  output:
+    nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_to_surviving_spouse_or_partner:
+    - holds
+- name: spouse_route_gate_witnesses
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: false
+  output:
+    nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_to_surviving_spouse_or_partner:
+    - holds
+    - not_holds
+    - not_holds
+    - not_holds
+- name: child_route_gate_witnesses
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: false
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: false
+  output:
+    ? nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_to_carer_or_msd_appointee_for_surviving_dependent_children
+    : - holds
+      - not_holds
+      - not_holds
+      - not_holds
+      - not_holds
+- name: money_management_gate_witnesses
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: false
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: false
+  output:
+    nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_as_if_alive_without_money_management:
+    - holds
+    - not_holds
+    - not_holds
+    - not_holds
+- name: residual_route_and_specific_routes
+  period:
+    period_kind: custom
+    name: day
+    start: '2018-11-26'
+    end: '2018-11-26'
+  input: {}
+  tables:
+    Payment:
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: false
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: false
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: false
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: true
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: false
+    - nz:statutes/act/public/2018/0032/section/346#input.benefit_instalment_payable_after_beneficiary_death: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_spouse_or_partner: false
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_spouse_or_partner_applied: false
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_has_surviving_dependent_child: true
+      nz:statutes/act/public/2018/0032/section/346#input.surviving_dependent_child_carer_applied: true
+      nz:statutes/act/public/2018/0032/section/346#input.instalment_subject_to_money_management: true
+      nz:statutes/act/public/2018/0032/section/346#input.beneficiary_subject_to_money_management: false
+  output:
+    nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_as_if_beneficiary_alive:
+    - holds
+    - not_holds
+    - not_holds
+    - not_holds
+    - holds
+    - not_holds
+    nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_to_surviving_spouse_or_partner:
+    - not_holds
+    - not_holds
+    - holds
+    - not_holds
+    - not_holds
+    - not_holds
+    ? nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_to_carer_or_msd_appointee_for_surviving_dependent_children
+    : - not_holds
+      - not_holds
+      - not_holds
+      - not_holds
+      - not_holds
+      - holds
+    nz:statutes/act/public/2018/0032/section/346#instalment_may_be_paid_as_if_alive_without_money_management:
+    - not_holds
+    - not_holds
+    - not_holds
+    - holds
+    - not_holds
+    - not_holds
