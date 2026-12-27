@@ -1,0 +1,90 @@
+- name: uncertainty_from_estate
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/54#input.payability_uncertain_due_to_undetermined_estate: true
+      nz:regulations/regulation/public/2018/0202/regulation/54#input.payability_uncertain_due_to_undetermined_tested_income: false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/54#conditional_funeral_grant_payment_permitted:
+    - holds
+- name: uncertainty_from_tested_income
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/54#input.payability_uncertain_due_to_undetermined_estate: false
+      nz:regulations/regulation/public/2018/0202/regulation/54#input.payability_uncertain_due_to_undetermined_tested_income: true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/54#conditional_funeral_grant_payment_permitted:
+    - holds
+- name: neither_uncertainty_ground
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/54#input.payability_uncertain_due_to_undetermined_estate: false
+      nz:regulations/regulation/public/2018/0202/regulation/54#input.payability_uncertain_due_to_undetermined_tested_income: false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/54#conditional_funeral_grant_payment_permitted:
+    - not_holds
+- name: conditional_payment_later_found_ineligible
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/54#input.funeral_grant_paid_on_conditional_repayment_terms: true
+      nz:regulations/regulation/public/2018/0202/regulation/54#input.later_established_no_eligibility_for_all_or_part_of_payment: true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/54#repayable_payment_is_crown_debt_from_recipient:
+    - holds
+    nz:regulations/regulation/public/2018/0202/regulation/54#repayable_payment_subject_to_debt_recovery:
+    - holds
+- name: payment_not_on_conditional_repayment_terms
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/54#input.funeral_grant_paid_on_conditional_repayment_terms: false
+      nz:regulations/regulation/public/2018/0202/regulation/54#input.later_established_no_eligibility_for_all_or_part_of_payment: true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/54#repayable_payment_is_crown_debt_from_recipient:
+    - not_holds
+    nz:regulations/regulation/public/2018/0202/regulation/54#repayable_payment_subject_to_debt_recovery:
+    - not_holds
+- name: no_later_establishment_of_ineligibility
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Payment:
+    - nz:regulations/regulation/public/2018/0202/regulation/54#input.funeral_grant_paid_on_conditional_repayment_terms: true
+      nz:regulations/regulation/public/2018/0202/regulation/54#input.later_established_no_eligibility_for_all_or_part_of_payment: false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/54#repayable_payment_is_crown_debt_from_recipient:
+    - not_holds
+    nz:regulations/regulation/public/2018/0202/regulation/54#repayable_payment_subject_to_debt_recovery:
+    - not_holds
