@@ -1,0 +1,76 @@
+- name: pending_claimant_accommodation_supplement_is_higher
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_pending_refugee_or_protected_person_claimant_under_section_205_1_a
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_recognised_refugee_or_protected_person_under_section_205_1_b
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_residence_visa_applicant_compelled_to_remain_under_section_205_1_c
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.maximum_accommodation_supplement_without_section_19_1_prohibition
+    : 200
+    nz:regulations/regulation/public/2018/0202/regulation/63#input.upper_limit_under_regulation_62_3: 150
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/63#varied_upper_limit_applies: holds
+    nz:regulations/regulation/public/2018/0202/regulation/63#temporary_additional_support_upper_limit_after_variation: 200
+- name: recognised_refugee_ordinary_upper_limit_is_higher
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_pending_refugee_or_protected_person_claimant_under_section_205_1_a
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_recognised_refugee_or_protected_person_under_section_205_1_b
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_residence_visa_applicant_compelled_to_remain_under_section_205_1_c
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.maximum_accommodation_supplement_without_section_19_1_prohibition
+    : 150
+    nz:regulations/regulation/public/2018/0202/regulation/63#input.upper_limit_under_regulation_62_3: 200
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/63#varied_upper_limit_applies: holds
+    nz:regulations/regulation/public/2018/0202/regulation/63#temporary_additional_support_upper_limit_after_variation: 200
+- name: compelled_residence_visa_applicant_equal_limits
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_pending_refugee_or_protected_person_claimant_under_section_205_1_a
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_recognised_refugee_or_protected_person_under_section_205_1_b
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_residence_visa_applicant_compelled_to_remain_under_section_205_1_c
+    : true
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.maximum_accommodation_supplement_without_section_19_1_prohibition
+    : 180
+    nz:regulations/regulation/public/2018/0202/regulation/63#input.upper_limit_under_regulation_62_3: 180
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/63#varied_upper_limit_applies: holds
+    nz:regulations/regulation/public/2018/0202/regulation/63#temporary_additional_support_upper_limit_after_variation: 180
+- name: no_qualifying_category_retains_ordinary_upper_limit
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_pending_refugee_or_protected_person_claimant_under_section_205_1_a
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_recognised_refugee_or_protected_person_under_section_205_1_b
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.msd_satisfied_person_is_residence_visa_applicant_compelled_to_remain_under_section_205_1_c
+    : false
+    ? nz:regulations/regulation/public/2018/0202/regulation/63#input.maximum_accommodation_supplement_without_section_19_1_prohibition
+    : 200
+    nz:regulations/regulation/public/2018/0202/regulation/63#input.upper_limit_under_regulation_62_3: 150
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/63#varied_upper_limit_applies: not_holds
+    nz:regulations/regulation/public/2018/0202/regulation/63#temporary_additional_support_upper_limit_after_variation: 150
