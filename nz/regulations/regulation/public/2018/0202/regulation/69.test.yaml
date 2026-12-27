@@ -1,0 +1,489 @@
+- name: reductions_disregarded_individually
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.debt_reductions: 10
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.liability_reductions: 20
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.sanction_reductions: 30
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.penalty_reductions: 40
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.child_support_reductions: 50
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.student_loan_repayment_reductions: 60
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#disregarded_reductions: 210
+- name: all_categories_tax_acc_partner_and_overriding_disregard
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.net_benefits: 500
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.orphans_benefit: 20
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.unsupported_childs_benefit: 30
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.winter_energy_payment: 10
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_childcare_assistance: 40
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.tax_credit_instalments: 50
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.non_instalment_tax_credits: 25
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.msd_considers_non_instalment_tax_credit_entitled: true
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.parental_leave_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.veterans_pensions_and_allowances: 80
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.new_zealand_superannuation: 200
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_under_schedule_3_part_2: 300
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.child_support_excess_payments: 40
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 200
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 150
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 10
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 1
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 2
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 3
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 4
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 5
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 6
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 7
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 8
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 9
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 10
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.student_accommodation_benefit: 30
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.student_basic_grant: 20
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.student_independent_circumstances_grant: 10
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.student_loan_living_costs: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.exempted_payments_and_income_under_regulation_70: 45
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_tax_estimated_or_determined_by_msd: 60
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.acc_earner_levies_estimated_or_determined_by_msd: 10
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.debt_reductions: 10
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.liability_reductions: 20
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.sanction_reductions: 30
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.penalty_reductions: 40
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.child_support_reductions: 50
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.student_loan_repayment_reductions: 60
+    nz:regulations/regulation/public/2018/0202/regulation/69#relation.spouse_or_partner:
+    - nz:regulations/regulation/public/2018/0202/regulation/69#input.net_benefits: 100
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.orphans_benefit: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.unsupported_childs_benefit: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.winter_energy_payment: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_childcare_assistance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.tax_credit_instalments: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.non_instalment_tax_credits: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.msd_considers_non_instalment_tax_credit_entitled: true
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.parental_leave_payments: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.veterans_pensions_and_allowances: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.new_zealand_superannuation: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.income_under_schedule_3_part_2: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.child_support_excess_payments: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.student_accommodation_benefit: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.student_basic_grant: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.student_independent_circumstances_grant: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.student_loan_living_costs: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.exempted_payments_and_income_under_regulation_70: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.income_tax_estimated_or_determined_by_msd: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.acc_earner_levies_estimated_or_determined_by_msd: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.debt_reductions: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.liability_reductions: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.sanction_reductions: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.penalty_reductions: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.child_support_reductions: 0
+      nz:regulations/regulation/public/2018/0202/regulation/69#input.student_loan_repayment_reductions: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_benefits: 400
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_tax_credits: 75
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 85
+    nz:regulations/regulation/public/2018/0202/regulation/69#disregarded_reductions: 210
+    nz:regulations/regulation/public/2018/0202/regulation/69#weekly_items_after_reductions: 1115
+    nz:regulations/regulation/public/2018/0202/regulation/69#individual_chargeable_income: 1325
+    nz:regulations/regulation/public/2018/0202/regulation/69#chargeable_income: 1425
+- name: non_instalment_credit_entitled
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.tax_credit_instalments: 50
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.non_instalment_tax_credits: 25
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.msd_considers_non_instalment_tax_credit_entitled: true
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_tax_credits: 75
+- name: non_instalment_credit_not_entitled
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.tax_credit_instalments: 50
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.non_instalment_tax_credits: 25
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.msd_considers_non_instalment_tax_credit_entitled: false
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_tax_credits: 50
+- name: telephone_costs_programme_income_purpose_payment
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 100
+- name: specified_cost_payment_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: special_assistance_childcare_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: away_from_home_allowance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: home_help_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: social_rehabilitation_assistance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: special_transfer_allowance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: families_package_transitional_assistance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: employment_and_work_readiness_assistance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: income_support_package_transitional_assistance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: abatement_threshold_increase_transitional_assistance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: benefit_rate_increase_transitional_assistance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: severe_weather_events_taa_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_payments: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_for_income_replacement_or_supplement: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_assistance_childcare: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.away_from_home_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.home_help: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.social_rehabilitation_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.special_transfer_allowance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.families_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.employment_and_work_readiness_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.income_support_package_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.abatement_threshold_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_rate_increase_transitional_assistance: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.severe_weather_events_taa: 100
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_special_assistance: 0
+- name: benefit_exclusion_control
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.net_benefits: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.orphans_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.unsupported_childs_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.winter_energy_payment: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_childcare_assistance: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_benefits: 100
+- name: orphans_benefit_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.net_benefits: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.orphans_benefit: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.unsupported_childs_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.winter_energy_payment: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_childcare_assistance: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_benefits: 0
+- name: unsupported_childs_benefit_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.net_benefits: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.orphans_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.unsupported_childs_benefit: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.winter_energy_payment: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_childcare_assistance: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_benefits: 0
+- name: winter_energy_payment_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.net_benefits: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.orphans_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.unsupported_childs_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.winter_energy_payment: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_childcare_assistance: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_benefits: 0
+- name: benefit_childcare_assistance_excluded
+  period:
+    period_kind: custom
+    name: week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.net_benefits: 100
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.orphans_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.unsupported_childs_benefit: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.winter_energy_payment: 0
+    nz:regulations/regulation/public/2018/0202/regulation/69#input.benefit_childcare_assistance: 100
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/69#included_benefits: 0
