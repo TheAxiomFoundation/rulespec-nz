@@ -1,0 +1,136 @@
+format: rulespec/v1
+module:
+  summary: |-
+    All or part of an instalment of a benefit must be paid in a manner from time to time determined by MSD.
+    Subsection (1) is subject to contrary provisions in, or in regulations made under, this Act.
+    A determination made by MSD under this section of a required manner of payment—
+    may be reviewed under subpart 3 of this Part; but cannot be reviewed, or appealed against, under Part 7.
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/340
+    source_sha256: 653e2789c42bc90c38bb235449667c76d37f63ffca3248c5721942d082556840
+  proof_validation:
+    required: true
+inputs:
+  - name: payment_is_all_or_part_of_benefit_instalment
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: msd_determined_payment_manner
+    entity: Payment
+    dtype: String
+    period: Day
+  - name: actual_payment_manner
+    entity: Payment
+    dtype: String
+    period: Day
+  - name: contrary_payment_provision_under_section_340A_applies
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: contrary_payment_provision_under_section_341_applies
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: contrary_payment_regulations_under_section_442_apply
+    entity: Payment
+    dtype: Boolean
+    period: Day
+  - name: other_contrary_payment_provision_in_act_or_regulations_applies
+    entity: Payment
+    dtype: Boolean
+    period: Day
+rules:
+  - name: msd_payment_manner_obligation_applies
+    kind: derived
+    entity: Payment
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 340(1)–(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/340
+          - path: versions[0].formula
+            kind: exception
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/340
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          payment_is_all_or_part_of_benefit_instalment
+          and not contrary_payment_provision_under_section_340A_applies
+          and not contrary_payment_provision_under_section_341_applies
+          and not contrary_payment_regulations_under_section_442_apply
+          and not other_contrary_payment_provision_in_act_or_regulations_applies
+  - name: msd_payment_manner_requirement_satisfied
+    kind: derived
+    entity: Payment
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 340(1)–(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/340
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          not msd_payment_manner_obligation_applies
+          or actual_payment_manner == msd_determined_payment_manner
+  - name: payment_manner_determination_review_available_under_subpart_3
+    kind: derived
+    entity: MsdPaymentMannerDetermination
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 340(3)(a)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: predicate
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/340
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          true
+  - name: payment_manner_determination_review_available_under_part_7
+    kind: derived
+    entity: MsdPaymentMannerDetermination
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 340(3)(b)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: predicate
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/340
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          false
+  - name: payment_manner_determination_appeal_available_under_part_7
+    kind: derived
+    entity: MsdPaymentMannerDetermination
+    dtype: Judgment
+    period: Day
+    source: Social Security Act 2018, section 340(3)(b)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: predicate
+            source:
+              corpus_citation_path: nz/statute/act/public/2018/0032/section/340
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          false
