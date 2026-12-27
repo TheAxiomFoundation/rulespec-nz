@@ -1,0 +1,51 @@
+- name: beneficiary_deficiency_below_standard_limit
+  period:
+    period_kind: custom
+    name: benefit_week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.standard_costs_under_regulation_57: 400
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.disposable_income_under_regulation_57: 300
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.applicant_and_partner_are_non_beneficiaries: false
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.specified_benefits_net_weekly_total_before_deductions: 500
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/62#deficiency: 100
+    nz:regulations/regulation/public/2018/0202/regulation/62#standard_upper_limit: 150
+- name: negative_disposable_income_and_non_beneficiary_limit
+  period:
+    period_kind: custom
+    name: benefit_week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.standard_costs_under_regulation_57: 400
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.disposable_income_under_regulation_57: -50
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.applicant_and_partner_are_non_beneficiaries: true
+    ? nz:regulations/regulation/public/2018/0202/regulation/62#input.hypothetical_jobseeker_support_net_weekly_total_before_deductions
+    : 600
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/62#deficiency: 450
+    nz:regulations/regulation/public/2018/0202/regulation/62#standard_upper_limit: 180
+- name: income_exceeds_standard_costs
+  period:
+    period_kind: custom
+    name: benefit_week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.standard_costs_under_regulation_57: 400
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.disposable_income_under_regulation_57: 450
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/62#deficiency: 0
+- name: income_equals_standard_costs
+  period:
+    period_kind: custom
+    name: benefit_week
+    start: '2026-06-08'
+    end: '2026-06-14'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.standard_costs_under_regulation_57: 400
+    nz:regulations/regulation/public/2018/0202/regulation/62#input.disposable_income_under_regulation_57: 400
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/62#deficiency: 0
