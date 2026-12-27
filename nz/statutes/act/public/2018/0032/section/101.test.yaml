@@ -1,0 +1,138 @@
+- name: establishment_formalities_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.minister_approved_and_established_programme: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_established_by_written_notice: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_purpose_is_granting_special_assistance: true
+  output:
+    nz:statutes/act/public/2018/0032/section/101#programme_establishment_formalities_satisfied: holds
+- name: minister_has_not_approved_and_established
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.minister_approved_and_established_programme: false
+    nz:statutes/act/public/2018/0032/section/101#input.programme_established_by_written_notice: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_purpose_is_granting_special_assistance: true
+  output:
+    nz:statutes/act/public/2018/0032/section/101#programme_establishment_formalities_satisfied: not_holds
+- name: written_notice_missing
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.minister_approved_and_established_programme: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_established_by_written_notice: false
+    nz:statutes/act/public/2018/0032/section/101#input.programme_purpose_is_granting_special_assistance: true
+  output:
+    nz:statutes/act/public/2018/0032/section/101#programme_establishment_formalities_satisfied: not_holds
+- name: special_assistance_purpose_missing
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.minister_approved_and_established_programme: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_established_by_written_notice: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_purpose_is_granting_special_assistance: false
+  output:
+    nz:statutes/act/public/2018/0032/section/101#programme_establishment_formalities_satisfied: not_holds
+- name: approved_programme_administered_by_msd
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.programme_approved_and_established_under_subsection_1: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_administered_by_msd: true
+  output:
+    nz:statutes/act/public/2018/0032/section/101#programme_msd_administration_requirement_satisfied: holds
+- name: approved_programme_without_msd_administration
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.programme_approved_and_established_under_subsection_1: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_administered_by_msd: false
+  output:
+    nz:statutes/act/public/2018/0032/section/101#programme_msd_administration_requirement_satisfied: not_holds
+- name: administration_requirement_not_triggered
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.programme_approved_and_established_under_subsection_1: false
+    nz:statutes/act/public/2018/0032/section/101#input.programme_administered_by_msd: false
+  output:
+    nz:statutes/act/public/2018/0032/section/101#programme_msd_administration_requirement_satisfied: holds
+- name: optional_treatment_fully_specified
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.programme_elects_application_as_if_assistance_were_a_benefit: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_act_provision: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_person_class_or_classes: true
+  output:
+    nz:statutes/act/public/2018/0032/section/101#optional_benefit_treatment_specification_requirement_satisfied: holds
+- name: optional_treatment_without_specified_provision
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.programme_elects_application_as_if_assistance_were_a_benefit: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_act_provision: false
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_person_class_or_classes: true
+  output:
+    nz:statutes/act/public/2018/0032/section/101#optional_benefit_treatment_specification_requirement_satisfied: not_holds
+- name: optional_treatment_without_specified_class
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.programme_elects_application_as_if_assistance_were_a_benefit: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_act_provision: true
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_person_class_or_classes: false
+  output:
+    nz:statutes/act/public/2018/0032/section/101#optional_benefit_treatment_specification_requirement_satisfied: not_holds
+- name: benefit_treatment_is_optional
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:statutes/act/public/2018/0032/section/101#input.programme_elects_application_as_if_assistance_were_a_benefit: false
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_act_provision: false
+    nz:statutes/act/public/2018/0032/section/101#input.programme_specifies_person_class_or_classes: false
+  output:
+    nz:statutes/act/public/2018/0032/section/101#optional_benefit_treatment_specification_requirement_satisfied: holds
+- name: notice_under_section_has_secondary_legislation_status
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  output:
+    nz:statutes/act/public/2018/0032/section/101#special_assistance_notice_is_secondary_legislation: holds
