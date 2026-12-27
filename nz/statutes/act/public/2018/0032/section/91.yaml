@@ -1,0 +1,230 @@
+format: rulespec/v1
+rules:
+- name: funeral_grant_criteria_commencement_indicator
+  kind: parameter
+  dtype: Integer
+  source: Social Security Act 2018, section 2
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].effective_from
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+      - path: versions[1].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "0"
+  - effective_from: '2018-11-26'
+    formula: "1"
+- name: annual_income_multiplier
+  kind: parameter
+  dtype: Integer
+  source: Social Security Act 2018, section 91(c)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+          excerpt: less than 52 times the appropriate amount in Part 2 of Schedule
+            5
+      - path: versions[1].formula
+        kind: parameter
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+          excerpt: less than 52 times the appropriate amount in Part 2 of Schedule
+            5
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "52"
+  - effective_from: '2018-11-26'
+    formula: "52"
+- name: surviving_spouse_or_partner_income_test_met
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 91(c)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+          excerpt: annual income of any spouse or partner who survives the deceased
+            person is less than 52 times the appropriate amount in Part 2 of Schedule
+            5
+  versions:
+  - effective_from: '0001-01-01'
+    formula: '(not survived_by_spouse_or_partner)
+
+      or surviving_spouse_or_partner_annual_income < annual_income_multiplier * appropriate_amount_under_schedule_5_part_2'
+- name: deceased_person_meets_funeral_grant_criteria
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 91
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/2
+          excerpt: This Act comes into force on 26 November 2018
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'funeral_grant_criteria_commencement_indicator == 1
+
+      and person_is_deceased
+
+      and qualifying_survivor_exists
+
+      and funeral_expenses_exceed_available_resources
+
+      and surviving_spouse_or_partner_income_test_met'
+- name: qualifying_survivor_exists
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 91(a)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'survived_by_spouse_or_partner
+
+      or survived_by_child_liable_in_law_to_maintain
+
+      or survived_by_other_dependent_child_aged_sixteen_or_seventeen_of_whom_person_was_parent'
+- name: surviving_spouse_or_partner_assessable_asset_excess
+  kind: derived
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+  source: Social Security Act 2018, section 91(b)(ii)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+          excerpt: assets, other than non-assessable assets, of any spouse or partner
+            who survives the deceased person in excess of the amount in clause 2 of
+            Part 1 of Schedule 5
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "if survived_by_spouse_or_partner:\n  max(0, surviving_spouse_or_partner_assets_other_than_non_assessable_assets\
+      \ - asset_allowance_under_schedule_5_part_1_clause_2)\nelse: 0"
+- name: resources_available_for_funeral
+  kind: derived
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+  source: Social Security Act 2018, section 91(b)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+  versions:
+  - effective_from: '0001-01-01'
+    formula: assessable_estate_before_other_debts + surviving_spouse_or_partner_assessable_asset_excess
+- name: funeral_expenses_exceed_available_resources
+  kind: derived
+  entity: Person
+  dtype: Judgment
+  period: Day
+  source: Social Security Act 2018, section 91(b)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+  versions:
+  - effective_from: '0001-01-01'
+    formula: funeral_expenses > resources_available_for_funeral
+module:
+  source_verification:
+    corpus_citation_path: nz/statute/act/public/2018/0032/section/91
+    source_sha256: 377d5a4211b060e290fa32ea11b5510f52bcd3b21b41dd27377a7400bddc821d
+  proof_validation:
+    required: true
+inputs:
+- name: person_is_deceased
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: survived_by_spouse_or_partner
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: survived_by_child_liable_in_law_to_maintain
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: survived_by_other_dependent_child_aged_sixteen_or_seventeen_of_whom_person_was_parent
+  entity: Person
+  dtype: Boolean
+  period: Day
+- name: funeral_expenses
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: assessable_estate_before_other_debts
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: surviving_spouse_or_partner_assets_other_than_non_assessable_assets
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: asset_allowance_under_schedule_5_part_1_clause_2
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Day
+- name: surviving_spouse_or_partner_annual_income
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Year
+- name: appropriate_amount_under_schedule_5_part_2
+  entity: Person
+  dtype: Money
+  units: NZD
+  period: Week
