@@ -1,0 +1,548 @@
+- name: general_definition_and_enumerated_inclusions
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Asset:
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: unlisted_asset
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: shares
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: stocks
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: debentures
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: bonus_bonds
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: other_bonds
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: bank_account
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: fixed_deposit
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: term_deposit
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: money_invested_or_lent
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: property_or_land
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 10000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: building_society_shares
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: bill_of_exchange
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: promissory_note
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: partnership_share
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: unlisted_asset
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: property_or_land
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/60#asset_cash_amount:
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 3000
+    - 0
+    - 0
+- name: exclusions_override_otherwise_readily_convertible_assets
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input: {}
+  tables:
+    Asset:
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 1
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 1
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 1
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 2
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 2
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 2
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 2
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: motor_vehicle
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 3
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: boat
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 1999
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: boat
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 2000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: boat
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: boat
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: personal_effects
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 500
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 4000
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 100
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/60#asset_cash_amount:
+    - 0
+    - 3000
+    - 3000
+    - 3000
+    - 0
+    - 3000
+    - 3000
+    - 3000
+    - 0
+    - 3000
+    - 0
+    - 3000
+    - 0
+    - 0
+    - 3000
+    - 2500
+    - 0
+    - 3000
+- name: person_cash_assets_sum_owned_assets_after_exclusions
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-06-16'
+    end: '2026-06-16'
+  input:
+    nz:regulations/regulation/public/2018/0202/regulation/60#relation.assets_of_person:
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: property_or_land
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 12000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 5000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: personal_effects
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: true
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 0
+    - nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_kind: cash
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.readily_convertible_into_cash: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.asset_value: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.net_equity: 3000
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.property_used_as_persons_home: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_single: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.owner_is_in_relationship: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.vehicle_required_for_personal_use: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.personal_use_vehicle_selection_position: 0
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.used_by_person_or_family_for_day_to_day_accommodation: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.item_or_kind_exempted_by_schedule_8_clause_2: false
+      nz:regulations/regulation/public/2018/0202/regulation/60#input.amount_exempted_by_schedule_8_clause_2: 500
+  output:
+    nz:regulations/regulation/public/2018/0202/regulation/60#cash_assets: 10500

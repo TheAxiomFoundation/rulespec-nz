@@ -1,0 +1,170 @@
+format: rulespec/v1
+module:
+  summary: |-
+    cash assets, in relation to a person, means—
+    the person’s cash; and
+    the other assets of the person that can be converted readily into cash.
+    Subclause (2) does not limit the generality of subclause (1); but subclause (3) overrides subclauses (1) and (2).
+    motor vehicles or other vehicles (not exceeding 2 in total)
+    in which the net equity is less than $2,000
+  source_verification:
+    corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/60
+    source_sha256: 7368cb6dd501d2fd1f4b4fe26d435f950bcdd78fa5319b20dc4bff3c41034b53
+  proof_validation:
+    required: true
+inputs:
+  - name: asset_kind
+    entity: Asset
+    dtype: String
+    period: Day
+  - name: readily_convertible_into_cash
+    entity: Asset
+    dtype: Boolean
+    period: Day
+  - name: asset_value
+    entity: Asset
+    dtype: Money
+    period: Day
+    units: NZD
+  - name: net_equity
+    entity: Asset
+    dtype: Money
+    period: Day
+    units: NZD
+  - name: property_used_as_persons_home
+    entity: Asset
+    dtype: Boolean
+    period: Day
+  - name: owner_is_single
+    entity: Asset
+    dtype: Boolean
+    period: Day
+  - name: owner_is_in_relationship
+    entity: Asset
+    dtype: Boolean
+    period: Day
+  - name: vehicle_required_for_personal_use
+    entity: Asset
+    dtype: Boolean
+    period: Day
+  - name: personal_use_vehicle_selection_position
+    entity: Asset
+    dtype: Integer
+    period: Day
+  - name: used_by_person_or_family_for_day_to_day_accommodation
+    entity: Asset
+    dtype: Boolean
+    period: Day
+  - name: item_or_kind_exempted_by_schedule_8_clause_2
+    entity: Asset
+    dtype: Boolean
+    period: Day
+  - name: amount_exempted_by_schedule_8_clause_2
+    entity: Asset
+    dtype: Money
+    period: Day
+    units: NZD
+rules:
+  - name: commencement_indicator
+    kind: parameter
+    dtype: Integer
+    source: Social Security Regulations 2018, commencement on 2018-11-26
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: effective_period
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/60
+    versions:
+      - effective_from: '2018-11-26'
+        formula: |-
+          1
+  - name: relationship_personal_vehicle_limit
+    kind: parameter
+    dtype: Count
+    source: Social Security Regulations 2018, regulation 60(3)(b)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: amount
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/60
+              excerpt: not exceeding 2 in total
+    versions:
+      - effective_from: '2018-11-26'
+        formula: |-
+          2
+  - name: vehicle_equity_exclusion_threshold
+    kind: parameter
+    dtype: Money
+    units: NZD
+    source: Social Security Regulations 2018, regulation 60(3)(c)(i)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: amount
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/60
+              excerpt: in which the net equity is less than $2,000
+    versions:
+      - effective_from: '2018-11-26'
+        formula: |-
+          2000
+  - name: asset_cash_amount
+    kind: derived
+    entity: Asset
+    dtype: Money
+    period: Day
+    units: NZD
+    source: Social Security Regulations 2018, regulation 60(1)–(4)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/60
+          - path: versions[0].formula
+            kind: ordering
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/60
+              excerpt: subclause (3) overrides subclauses (1) and (2)
+    versions:
+      - effective_from: '2018-11-26'
+        formula: |-
+          if commencement_indicator != 1: 0
+          else: if item_or_kind_exempted_by_schedule_8_clause_2: 0
+          else: if asset_kind == "personal_effects": 0
+          else: if (asset_kind == "motor_vehicle" or asset_kind == "other_vehicle" or asset_kind == "caravan" or asset_kind == "boat") and vehicle_required_for_personal_use and personal_use_vehicle_selection_position >= 1 and ((owner_is_single and personal_use_vehicle_selection_position == 1) or (owner_is_in_relationship and personal_use_vehicle_selection_position <= relationship_personal_vehicle_limit)): 0
+          else: if (asset_kind == "caravan" or asset_kind == "boat" or asset_kind == "other_vehicle" or asset_kind == "motor_vehicle") and (net_equity < vehicle_equity_exclusion_threshold or used_by_person_or_family_for_day_to_day_accommodation): 0
+          else: if asset_kind == "property_or_land" and not property_used_as_persons_home: max(0, net_equity - amount_exempted_by_schedule_8_clause_2)
+          else: if asset_kind == "cash" or readily_convertible_into_cash or asset_kind == "shares" or asset_kind == "stocks" or asset_kind == "debentures" or asset_kind == "bonus_bonds" or asset_kind == "other_bonds" or asset_kind == "bank_account" or asset_kind == "fixed_deposit" or asset_kind == "term_deposit" or asset_kind == "money_invested_or_lent" or asset_kind == "building_society_shares" or asset_kind == "bill_of_exchange" or asset_kind == "promissory_note" or asset_kind == "partnership_share": max(0, asset_value - amount_exempted_by_schedule_8_clause_2)
+          else: 0
+  - name: assets_of_person
+    kind: data_relation
+    source: Social Security Regulations 2018, regulation 60(1)
+    data_relation:
+      predicate: assets_of_person
+      arity: 2
+      arguments: [Asset, Person]
+  - name: cash_assets
+    kind: derived
+    entity: Person
+    dtype: Money
+    period: Day
+    units: NZD
+    source: Social Security Regulations 2018, regulation 60(1)–(4)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: nz/regulation/regulation/public/2018/0202/regulation/60
+    versions:
+      - effective_from: '2018-11-26'
+        formula: |-
+          sum(assets_of_person.asset_cash_amount)
