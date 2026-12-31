@@ -4,10 +4,13 @@ import json
 import os
 import posixpath
 import re
+import shutil
+import subprocess
 from collections import Counter
+from functools import cache
 from html.parser import HTMLParser
 from itertools import pairwise
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Literal, NamedTuple
 from urllib.parse import unquote, urlsplit
 
@@ -52,19 +55,25 @@ TRACK_ENTRY_RE = re.compile(
 # Any heading whose rendered text starts like a track heading, at any level.
 TRACK_HEADING_RE = re.compile(r"(?:legacy\s+)?track\b", re.IGNORECASE)
 TRACK_ENTRY_FORM = (
-    "## Track <n>: <title>, then *Status: <status>*, then "
+    "## Track <n>: <title> or ## Legacy Track: <id>, then *Status: <status>*, then "
     "*Link: [./tracks/archive/<id>/](./tracks/archive/<id>/)*, with no <...>, "
     "no title and no further line in the entry's paragraph"
 )
+# The number that starts a heading's source text and the one that starts a folder
+# name. Each takes one to four ASCII digits, so no huge or non-ASCII number reaches
+# int(). Nothing in the heading up to the colon can be markup, so the number GitHub
+# shows is the number this pattern reads.
+HEADING_NUMBER_RE = re.compile(r"Track (?P<number>[0-9]{1,4}): ")
+FOLDER_NUMBER_RE = re.compile(r"(?P<number>[0-9]{1,4})_")
+LEGACY_TITLE_PREFIX = "Legacy Track:"
 # A registry entry links one track directory directly inside the archive.
 REGISTRY_HREF_RE = re.compile(r"\./tracks/archive/(?P<track_id>[^/?#\\]+)/")
 REGISTRY_HREF_FORM = "./tracks/archive/<id>/, relative to conductor/"
 # The form a registry status line must match in full, ignoring case, for each
 # status an archived track's metadata.json can hold. Each form is a fixed phrase,
-# so no added word can deny or clear what the record says. A bare "archived"
-# doesn't say how review ended, so its line may add either review qualifier.
+# so no added word can deny or clear what the record says. A bare "archived" has no
+# form, because it doesn't say how review ended.
 REGISTRY_STATUS_FORMS = {
-    "archived": "archived(?: after clean review| after review remediation)?",
     "archived_after_clean_review": "archived after clean review",
     "archived_after_review_remediation": "archived after review remediation",
     "archived_blocked": "archived with (?:open )?blockers?",
@@ -116,6 +125,10 @@ ENCODED_SEPARATOR_RE = re.compile(r"%(?:2f|5c)", re.IGNORECASE)
 CONTROL_CHARACTER_RE = re.compile(r"[\x00-\x1f\x7f]")
 # Paths that exist in a checkout but never in the Git tree GitHub serves.
 UNTRACKED_PATH_PARTS = frozenset({".git", "__pycache__"})
+# A Git hook sets these, and they would point git at a repository other than -C's.
+GIT_LOCATION_VARIABLES = frozenset(
+    {"GIT_COMMON_DIR", "GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"},
+)
 
 
 class Link(NamedTuple):
@@ -332,8 +345,41 @@ def extract_links(markdown: str) -> tuple[list[Link], list[Unparsed]]:
     return links, unparsed
 
 
+def git_output(*args: str, repo: Path = ROOT) -> bytes:
+    """Return what a git command prints in ``repo``, or raise if it fails."""
+    git = shutil.which("git")
+    assert git is not None, "git is required to check links against the Git index"
+    return subprocess.run(  # noqa: S603 - fixed git argv over a local checkout
+        [git, "-C", str(repo), *args],
+        env={k: v for k, v in os.environ.items() if k not in GIT_LOCATION_VARIABLES},
+        check=True,
+        capture_output=True,
+    ).stdout
+
+
+@cache
+def tracked_paths(repo: Path = ROOT) -> frozenset[str]:
+    """Return each file in the Git index and each folder that holds one.
+
+    Paths are relative to ``repo``, which is itself ".". Git keeps the exact case
+    of a name, as GitHub does, even where the local filesystem ignores case.
+    """
+    names = git_output("ls-files", "-z", repo=repo).decode("utf-8").split("\0")
+    files = [PurePosixPath(name) for name in names if name]
+    return frozenset(str(path) for file in files for path in (file, *file.parents))
+
+
+def link_report(text: str) -> list[str]:
+    """Return a line for each link in ``text`` that link_problem refuses."""
+    return [
+        f"  line {link.line}: {link.form} {link.target!r} {problem}"
+        for link in extract_links(text)[0]
+        if (problem := link_problem(link.target)) is not None
+    ]
+
+
 def link_problem(target: str) -> str | None:
-    """Say why ``target`` does not resolve inside the repo from conductor/."""
+    """Say why ``target`` names nothing that Git tracks, read from conductor/."""
     try:
         parts = urlsplit(target)
     except ValueError as error:
@@ -373,8 +419,19 @@ def _path_problem(raw_path: str) -> str | None:
         return "names a path that Git never tracks"
     if resolved == ARCHIVE_DIR.resolve():
         return "names the archive root; link one track directory inside it"
-    if not resolved.exists():
-        return "names nothing that exists, relative to conductor/"
+    return tree_problem(lexical, tracked_paths(), exists=resolved.exists())
+
+
+def tree_problem(path: str, tracked: frozenset[str], *, exists: bool) -> str | None:
+    """Say why ``path``, relative to the repository root, isn't in the Git tree.
+
+    A case-blind filesystem finds conductor/ROADMAP.md, and any filesystem finds an
+    ignored folder, but GitHub serves only what the index holds.
+    """
+    if path not in tracked:
+        return f"names {path!r}, which Git doesn't track (case matters)"
+    if not exists:
+        return f"names {path!r}, which Git tracks but this checkout lacks"
     return None
 
 
@@ -451,6 +508,42 @@ def registry_track_id(href: str) -> str | None:
     return match.group("track_id")
 
 
+def heading_folder_problem(title: str, track_id: str) -> str | None:
+    """Say why a registry heading doesn't name the archive folder it links.
+
+    "Track <n>: <title>" must link the folder numbered <n>; the folder may pad the
+    number with zeros. "Legacy Track: <id>" must repeat the name of the folder it
+    links, and that folder must have no number, so a numbered track can't pass as
+    a legacy one.
+    """
+    folder = FOLDER_NUMBER_RE.match(track_id)
+    if title.startswith(LEGACY_TITLE_PREFIX):
+        if folder is not None:
+            return f"links the numbered folder {track_id!r}, so it isn't a legacy track"
+        if title != f"{LEGACY_TITLE_PREFIX} {track_id}":
+            return f"links {track_id!r}, so it must read 'Legacy Track: {track_id}'"
+        return None
+    heading = HEADING_NUMBER_RE.match(title)
+    if heading is None:
+        return "must read 'Track <n>: <title>', with <n> in one to four digits"
+    if folder is None or int(folder["number"]) != int(heading["number"]):
+        return f"links {track_id!r}, which isn't numbered {heading['number']}"
+    return None
+
+
+def heading_folder_report(registry: Registry) -> list[str]:
+    """Return a line for each entry whose heading doesn't name its linked folder."""
+    return [
+        f"  conductor/tracks.md:{_line_of(entry.string, entry.start('title'))} "
+        f"({entry.group('title')}): {problem}"
+        for entry in registry.entries
+        # test_track_registry_links_resolve_to_existing_directories names a bad link
+        if (track_id := registry_track_id(entry.group("href"))) is not None
+        and (problem := heading_folder_problem(entry.group("title"), track_id))
+        is not None
+    ]
+
+
 def registry_status_problems(status_line: str, metadata: object) -> list[str]:
     """Return the way a registry status line misstates its track's metadata.json.
 
@@ -488,7 +581,8 @@ def metadata_problem(metadata: object) -> str | None:
         problem = "metadata.json has no status"
     elif not isinstance(status, str) or status not in REGISTRY_STATUS_FORMS:
         problem = (
-            f"metadata.json status {status!r} has no form in REGISTRY_STATUS_FORMS"
+            f"metadata.json status {status!r} has no form in REGISTRY_STATUS_FORMS; "
+            f"use one of {', '.join(REGISTRY_STATUS_FORMS)}"
         )
     elif blockers is not None and not isinstance(blockers, list):
         problem = f"metadata.json blockers must be a list, not {blockers!r}"
@@ -561,6 +655,80 @@ def test_track_registry_links_resolve_to_existing_directories() -> None:
 
 
 @pytest.mark.unit
+def test_registry_headings_name_the_folder_they_link() -> None:
+    problems = heading_folder_report(track_registry())
+    assert not problems, "\n".join(
+        [
+            "Each heading in conductor/tracks.md must give the number of the folder "
+            "it links, or a legacy folder's whole name:",
+            *problems,
+        ],
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("title", "track_id", "expected"),
+    [
+        ("Track 24: ACC levies", "24_acc_levies", None),
+        ("Track 1: Rust Core (`rulespec-nz`)", "01_rust_core_arrow", None),
+        ("Legacy Track: nz_ingest_20260619", "nz_ingest_20260619", None),
+        ("Track 24: ACC levies", "23_income_interfaces", "isn't numbered 24"),
+        ("Track 1: Rust Core", "10_state_ledger_temporal", "isn't numbered 1"),
+        ("Track 10: State Ledger", "01_rust_core_arrow", "isn't numbered 10"),
+        ("Track 3: Income tax", "nz_ingest_20260619", "isn't numbered 3"),
+        ("Track 20: Ingest", "20260619_ingest", "isn't numbered 20"),
+        ("Track 41: New", "41_New-Track", None),
+        ("Legacy Track: 41_New-Track", "41_New-Track", "links the numbered folder"),
+        ("Track 2&#51;: Income", "23_income_interfaces", "must read 'Track <n>"),
+        ("Track \uff12\uff13: Income", "23_income_interfaces", "must read 'Track <n>"),
+        ("Track 23 Income", "23_income_interfaces", "must read 'Track <n>"),
+        ("Track " + "0" * 4300 + "23: Income", "23_income", "must read 'Track <n>"),
+        (
+            "Legacy Track: 23_income_interfaces",
+            "23_income_interfaces",
+            "links the numbered",
+        ),
+        ("Legacy Track: nz_ingest", "nz_ingest_20260619", "it must read 'Legacy"),
+        ("Legacy Track: Track 3", "nz_ingest_20260619", "it must read 'Legacy"),
+    ],
+)
+def test_heading_folder_problem_names_each_mismatch(
+    title: str,
+    track_id: str,
+    expected: str | None,
+) -> None:
+    problem = heading_folder_problem(title, track_id)
+    if expected is None:
+        assert problem is None, problem
+    else:
+        assert problem is not None, (title, track_id)
+        assert expected in problem, (expected, problem)
+
+
+@pytest.mark.unit
+def test_heading_folder_report_catches_two_swapped_links() -> None:
+    def entry(title: str, track_id: str) -> str:
+        link = f"./tracks/archive/{track_id}/"
+        return (
+            f"## {title}\n"
+            "*Status: archived after clean review*\n"
+            f"*Link: [{link}]({link})*\n\n"
+        )
+
+    income, acc = "23_income_interfaces", "24_acc_levies_income_supports"
+    honest = entry("Track 24: ACC", acc) + entry("Track 23: Income", income)
+    swapped = entry("Track 24: ACC", income) + entry("Track 23: Income", acc)
+    assert heading_folder_report(track_registry(honest)) == []
+    assert heading_folder_report(track_registry(swapped)) == [
+        f"  conductor/tracks.md:1 (Track 24: ACC): links {income!r}, which isn't "
+        "numbered 24",
+        f"  conductor/tracks.md:5 (Track 23: Income): links {acc!r}, which isn't "
+        "numbered 23",
+    ]
+
+
+@pytest.mark.unit
 def test_every_archived_track_has_exactly_one_registry_entry() -> None:
     archived = sorted(child.name for child in ARCHIVE_DIR.iterdir() if child.is_dir())
     assert archived, "No track directories found in conductor/tracks/archive/"
@@ -597,18 +765,131 @@ def test_every_link_in_tracks_resolves_inside_repo_from_conductor() -> None:
         ],
     )
     assert links, "No links parsed from conductor/tracks.md"
-    problems = [
-        f"  line {link.line}: {link.form} {link.target!r} {problem}"
-        for link in links
-        if (problem := link_problem(link.target)) is not None
-    ]
+    problems = link_report(text)
     assert not problems, "\n".join(
         [
             "Every link in conductor/tracks.md except http(s) links must resolve "
-            "inside the repository from conductor/:",
+            "from conductor/ to a file or folder that Git tracks:",
             *problems,
         ],
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("target", "expected"),
+    [
+        ("./roadmap.md", None),
+        ("./tracks/archive/03_income_tax_rates/", None),
+        ("../README.md#nz", None),
+        ("../", None),
+        ("./ROADMAP.md", "names 'conductor/ROADMAP.md', which Git doesn't track"),
+        ("../Conductor/roadmap.md", "names 'Conductor/roadmap.md', which Git doesn't"),
+        (
+            "./tracks/archive/03_Income_Tax_Rates/",
+            "names 'conductor/tracks/archive/03_Income_Tax_Rates', which Git doesn't",
+        ),
+        ("../.venv/", "names '.venv', which Git doesn't track"),
+        ("../.venv/pyvenv.cfg", "names '.venv/pyvenv.cfg', which Git doesn't track"),
+        ("../.git/", "names a path that Git never tracks"),
+        ("../.GIT/", "names '.GIT', which Git doesn't track"),
+        ("../tests/__pycache__/", "names a path that Git never tracks"),
+        ("./tracks/archive/", "names the archive root"),
+    ],
+)
+def test_link_problem_checks_the_git_index(target: str, expected: str | None) -> None:
+    problem = link_problem(target)
+    if expected is None:
+        assert problem is None, problem
+    else:
+        assert problem is not None, target
+        assert problem.startswith(expected), problem
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("path", "exists", "expected"),
+    [
+        ("conductor/roadmap.md", True, None),
+        (
+            "conductor/roadmap.md",
+            False,
+            "names 'conductor/roadmap.md', which Git tracks but this checkout lacks",
+        ),
+        # What a case-blind filesystem says of a wrong case, and any filesystem of
+        # an ignored folder: it exists.
+        (
+            "conductor/ROADMAP.md",
+            True,
+            "names 'conductor/ROADMAP.md', which Git doesn't track (case matters)",
+        ),
+        (".venv", True, "names '.venv', which Git doesn't track (case matters)"),
+    ],
+)
+def test_tree_problem_needs_a_path_in_the_index_and_the_checkout(
+    path: str,
+    exists: bool,  # noqa: FBT001 - a parametrized case, not a caller's flag
+    expected: str | None,
+) -> None:
+    tracked = frozenset({".", "conductor", "conductor/roadmap.md"})
+    assert tree_problem(path, tracked, exists=exists) == expected
+
+
+@pytest.mark.unit
+def test_link_report_gives_the_line_of_each_untracked_link() -> None:
+    text = (
+        "# Tracks\n"
+        "\n"
+        "[tracked](./roadmap.md)\n"
+        "[wrong case](./ROADMAP.md)\n"
+        "\n"
+        "![ignored](../.venv/logo.png)\n"
+    )
+    assert link_report(text) == [
+        "  line 4: Markdown link './ROADMAP.md' names 'conductor/ROADMAP.md', which "
+        "Git doesn't track (case matters)",
+        "  line 6: image '../.venv/logo.png' names '.venv/logo.png', which Git "
+        "doesn't track (case matters)",
+    ]
+
+
+@pytest.mark.unit
+def test_tracked_paths_hold_only_indexed_files_and_their_folders(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # A hook's variables must not send these commands to another repository.
+    for name in sorted(GIT_LOCATION_VARIABLES):
+        monkeypatch.setenv(name, str(tmp_path / "elsewhere"))
+    for name in (
+        "README.md",
+        "conductor/tracks/caf\u00e9.md",
+        "conductor/untracked.md",
+        ".venv/pyvenv.cfg",
+    ):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    (tmp_path / ".gitignore").write_text(".venv/\n", encoding="utf-8")
+    (tmp_path / "empty").mkdir()
+    # An empty template keeps a configured init template's files out.
+    git_output("init", "--quiet", "--template=", repo=tmp_path)
+    git_output("add", ".gitignore", "README.md", "conductor/tracks", repo=tmp_path)
+    assert tracked_paths(tmp_path) == {
+        ".",
+        ".gitignore",
+        "README.md",
+        "conductor",
+        "conductor/tracks",
+        "conductor/tracks/caf\u00e9.md",
+    }
+
+
+@pytest.mark.unit
+def test_tracked_paths_raise_when_git_cannot_read_the_index(tmp_path: Path) -> None:
+    (tmp_path / ".git").write_text("not a repository", encoding="utf-8")
+    with pytest.raises(subprocess.CalledProcessError):
+        tracked_paths(tmp_path)
 
 
 @pytest.mark.unit
@@ -773,7 +1054,34 @@ def test_registry_status_agrees_with_track_metadata() -> None:
             "names no archive folder",
             id="successor-name-outside-lowercase-words",
         ),
-        ("archived after review remediation", {"status": "archived"}, None),
+        (
+            "archived after review remediation",
+            {"status": "archived_after_review_remediation"},
+            None,
+        ),
+        *(
+            (line, {"status": "archived"}, "status 'archived' has no form")
+            for line in (
+                "archived",
+                "archived after clean review",
+                "archived after review remediation",
+            )
+        ),
+        (
+            "archived",
+            {"status": "archived_after_clean_review"},
+            "so the status must match",
+        ),
+        (
+            "archived",
+            {"status": "archived_after_review_remediation"},
+            "so the status must match",
+        ),
+        (
+            "archived after review remediation",
+            {"status": "archived_after_clean_review"},
+            "so the status must match",
+        ),
         (
             "archived after clean review",
             {"status": "archived_with_follow_on_blockers", "blockers": ["open"]},
@@ -796,7 +1104,7 @@ def test_registry_status_agrees_with_track_metadata() -> None:
         ),
         (
             "archived with a blocker",
-            {"status": "archived"},
+            {"status": "archived_after_clean_review"},
             "so the status must match",
         ),
         (
@@ -806,8 +1114,8 @@ def test_registry_status_agrees_with_track_metadata() -> None:
         ),
         (
             "archived after clean review",
-            {"status": "archived", "blockers": ["open"]},
-            "lists blockers but says 'archived'",
+            {"status": "archived_after_clean_review", "blockers": ["open"]},
+            "lists blockers but says 'archived_after_clean_review'",
         ),
         (
             "archived with follow-on blockers",
@@ -820,8 +1128,8 @@ def test_registry_status_agrees_with_track_metadata() -> None:
             "but lists no blockers",
         ),
         (
-            "archived",
-            {"status": "archived", "blockers": "none"},
+            "archived after clean review",
+            {"status": "archived_after_clean_review", "blockers": "none"},
             "blockers must be a list",
         ),
         ("archived", {"status": "archived_pending"}, "has no form"),
