@@ -17,14 +17,15 @@ from urllib.parse import unquote, urlsplit
 import pytest
 
 
-# The shared validate-rulespec workflow sets RULESPEC_VALIDATION_MODE and installs
-# only pytest and pyyaml before it runs this suite, so the module skips there.
-# Everywhere else, including the pixi quality job, a missing markdown-it-py fails
-# the import, so the guard can't go quiet.
+# The shared validate-rulespec workflow sets RULESPEC_VALIDATION_MODE and doesn't
+# install this repository's dev dependencies. It gets markdown-it-py only because
+# another package there needs it, so the module runs there while that holds and
+# skips if it stops. Everywhere else, including the pixi quality job, a missing
+# markdown-it-py fails the import, so the guard can't go quiet.
 if os.environ.get("RULESPEC_VALIDATION_MODE"):
     pytest.importorskip(
         "markdown_it",
-        reason="the shared validate workflow installs no dev dependency",
+        reason="the shared validate workflow didn't install markdown-it-py",
     )
 
 from markdown_it import MarkdownIt
@@ -46,10 +47,11 @@ TRACKS_LINK_BASE_NAME = TRACKS_LINK_BASE.relative_to(ROOT).as_posix()
 TRACKS_DIR = ROOT / "conductor" / "tracks"
 ARCHIVE_DIR = TRACKS_DIR / "archive"
 
+# A heading may close with #s, which GitHub doesn't show. Nothing may follow the link.
 TRACK_ENTRY_RE = re.compile(
-    r"^## (?P<title>Track .+?|Legacy Track:.+?)\n"
+    r"^## (?P<title>Track .+?|Legacy Track:.+?)(?:[ \t]+#+)?[ \t]*\n"
     r"\*Status: (?P<status>.+?)\*\n"
-    r"\*Link: \[(?P<label>.+?)\]\((?P<href>.+?)\)\*",
+    r"\*Link: \[(?P<label>.+?)\]\((?P<href>.+?)\)\*[ \t]*$",
     re.MULTILINE,
 )
 # Any heading whose rendered text starts like a track heading, at any level.
@@ -57,7 +59,7 @@ TRACK_HEADING_RE = re.compile(r"(?:legacy\s+)?track\b", re.IGNORECASE)
 TRACK_ENTRY_FORM = (
     "## Track <n>: <title> or ## Legacy Track: <id>, then *Status: <status>*, then "
     "*Link: [./tracks/archive/<id>/](./tracks/archive/<id>/)*, with no <...>, "
-    "no title and no further line in the entry's paragraph"
+    "no title, no other link and nothing further in the entry's paragraph"
 )
 # The number that starts a heading's source text and the one that starts a folder
 # name. Each takes one to four ASCII digits, so no huge or non-ASCII number reaches
@@ -125,7 +127,7 @@ ENCODED_SEPARATOR_RE = re.compile(r"%(?:2f|5c)", re.IGNORECASE)
 CONTROL_CHARACTER_RE = re.compile(r"[\x00-\x1f\x7f]")
 # Paths that exist in a checkout but never in the Git tree GitHub serves.
 UNTRACKED_PATH_PARTS = frozenset({".git", "__pycache__"})
-# A Git hook sets these, and they would point git at a repository other than -C's.
+# A Git hook sets these for its own repository, whatever -C says.
 GIT_LOCATION_VARIABLES = frozenset(
     {"GIT_COMMON_DIR", "GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"},
 )
@@ -345,16 +347,38 @@ def extract_links(markdown: str) -> tuple[list[Link], list[Unparsed]]:
     return links, unparsed
 
 
-def git_output(*args: str, repo: Path = ROOT) -> bytes:
-    """Return what a git command prints in ``repo``, or raise if it fails."""
+def _run_git(
+    *args: str,
+    env: dict[str, str],
+    check: bool = True,
+) -> subprocess.CompletedProcess[bytes]:
     git = shutil.which("git")
     assert git is not None, "git is required to check links against the Git index"
     return subprocess.run(  # noqa: S603 - fixed git argv over a local checkout
-        [git, "-C", str(repo), *args],
-        env={k: v for k, v in os.environ.items() if k not in GIT_LOCATION_VARIABLES},
-        check=True,
+        [git, *args],
+        env=env,
+        check=check,
         capture_output=True,
-    ).stdout
+    )
+
+
+def git_output(*args: str, repo: Path = ROOT) -> bytes:
+    """Return what a git command prints in ``repo``, or raise if it fails.
+
+    A commit hook names the index it is about to commit in GIT_INDEX_FILE, so that
+    index counts when the hook's repository is ``repo``. Another repository's is
+    ignored.
+    """
+    env = {k: v for k, v in os.environ.items() if k not in GIT_LOCATION_VARIABLES}
+    index = os.environ.get("GIT_INDEX_FILE")
+    if index:
+        git_dir = ("rev-parse", "--absolute-git-dir")
+        own = _run_git("-C", str(repo), *git_dir, env=env, check=False).stdout
+        # The caller's own folder and environment say whose hook this is.
+        hook = _run_git(*git_dir, env=dict(os.environ), check=False).stdout
+        if own and own == hook:
+            env["GIT_INDEX_FILE"] = index
+    return _run_git("-C", str(repo), *args, env=env).stdout
 
 
 @cache
@@ -362,9 +386,20 @@ def tracked_paths(repo: Path = ROOT) -> frozenset[str]:
     """Return each file in the Git index and each folder that holds one.
 
     Paths are relative to ``repo``, which is itself ".". Git keeps the exact case
-    of a name, as GitHub does, even where the local filesystem ignores case.
+    of a name, as GitHub does, even where the local filesystem ignores case. A file
+    marked with "git add --intent-to-add" is left out, because no commit holds it.
     """
-    names = git_output("ls-files", "-z", repo=repo).decode("utf-8").split("\0")
+    listed = git_output("ls-files", "-z", repo=repo)
+    # diff-files reports such a file as added; it reports nothing else that way.
+    intended = git_output(
+        "diff-files",
+        "--diff-filter=A",
+        "--name-only",
+        "-z",
+        repo=repo,
+    )
+    names = set(listed.decode("utf-8").split("\0"))
+    names -= set(intended.decode("utf-8").split("\0"))
     files = [PurePosixPath(name) for name in names if name]
     return frozenset(str(path) for file in files for path in (file, *file.parents))
 
@@ -446,16 +481,17 @@ def track_registry(text: str | None = None) -> Registry:
     """Return the entries GitHub renders, skipping copies in raw HTML or code.
 
     An entry counts only if GitHub renders its heading as a heading and its
-    link as a link. Any rendered track heading outside an entry is stray.
+    link as a link, and its three lines hold no other link. Any rendered track
+    heading outside an entry is stray.
     `text` defaults to conductor/tracks.md.
     """
     if text is None:
         text = TRACKS_PATH.read_text(encoding="utf-8")
+    links = extract_links(text)[0]
     rendered_links = {
-        (link.line, link.target)
-        for link in extract_links(text)[0]
-        if link.form == "Markdown link"
+        (link.line, link.target) for link in links if link.form == "Markdown link"
     }
+    links_on_line = Counter(link.line for link in links)
     tokens = _markdown_parser().parse(text)
     # Map each track heading's line to its rendered text, at any heading level.
     headings: dict[int, str] = {}
@@ -477,6 +513,7 @@ def track_registry(text: str | None = None) -> Registry:
         if (heading_line := _line_of(text, entry.start())) in headings
         and paragraph_lines.get(heading_line) == 2
         and (_line_of(text, entry.start("href")), entry.group("href")) in rendered_links
+        and sum(links_on_line[heading_line + offset] for offset in range(3)) == 1
     ]
     counted = {_line_of(text, entry.start()) for entry in entries}
     stray = [
@@ -730,6 +767,37 @@ def test_heading_folder_report_catches_two_swapped_links() -> None:
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    ("heading", "link_suffix", "title"),
+    [
+        ("Legacy Track: nz_ingest", "", "Legacy Track: nz_ingest"),
+        ("Legacy Track: nz_ingest ##", " \t", "Legacy Track: nz_ingest"),
+        ("Track 5: C# \t####  ", "", "Track 5: C#"),
+        ("Track 5: C#", "", "Track 5: C#"),
+        ("Track 5: C ## ##", "", "Track 5: C ##"),
+        ("Track 5: C", " *[./b/](./b/)*", None),
+        ("Track 5: C", " ![b](./b.png)", None),
+        ("Track 5: C", ' <a href="./b/">b</a>', None),
+        ("Track 5: C", " and more", None),
+        ("Track 5: [C](./b/)", "", None),
+        ("Track 5: <https://example.com>", "", None),
+    ],
+)
+def test_registry_entry_holds_one_link_and_its_heading_text(
+    heading: str,
+    link_suffix: str,
+    title: str | None,
+) -> None:
+    link = "*Link: [./tracks/archive/05_a/](./tracks/archive/05_a/)*"
+    text = f"## {heading}\n*Status: archived*\n{link}{link_suffix}\n"
+    registry = track_registry(text)
+    assert [entry.group("title") for entry in registry.entries] == (
+        [] if title is None else [title]
+    )
+    assert len(registry.stray_headings) == (title is None)
+
+
+@pytest.mark.unit
 def test_every_archived_track_has_exactly_one_registry_entry() -> None:
     archived = sorted(child.name for child in ARCHIVE_DIR.iterdir() if child.is_dir())
     assert archived, "No track directories found in conductor/tracks/archive/"
@@ -808,6 +876,19 @@ def test_link_problem_checks_the_git_index(target: str, expected: str | None) ->
 
 
 @pytest.mark.unit
+def test_link_problem_refuses_an_existing_file_missing_from_the_index(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # On every filesystem, this file is there and only the index can refuse it.
+    assert (TRACKS_LINK_BASE / "roadmap.md").is_file()
+    without = tracked_paths() - {"conductor/roadmap.md"}
+    monkeypatch.setitem(globals(), "tracked_paths", lambda: without)
+    assert link_problem("./roadmap.md") == (
+        "names 'conductor/roadmap.md', which Git doesn't track (case matters)"
+    )
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("path", "exists", "expected"),
     [
@@ -876,6 +957,13 @@ def test_tracked_paths_hold_only_indexed_files_and_their_folders(
     # An empty template keeps a configured init template's files out.
     git_output("init", "--quiet", "--template=", repo=tmp_path)
     git_output("add", ".gitignore", "README.md", "conductor/tracks", repo=tmp_path)
+    (tmp_path / "plans").mkdir()
+    (tmp_path / "plans" / "draft.md").write_text("draft", encoding="utf-8")
+    git_output("add", "--intent-to-add", "plans/draft.md", repo=tmp_path)
+    # A staged file deleted from disk must not hide the draft as its rename.
+    (tmp_path / "moved.md").write_text("draft", encoding="utf-8")
+    git_output("add", "moved.md", repo=tmp_path)
+    (tmp_path / "moved.md").unlink()
     assert tracked_paths(tmp_path) == {
         ".",
         ".gitignore",
@@ -883,7 +971,35 @@ def test_tracked_paths_hold_only_indexed_files_and_their_folders(
         "conductor",
         "conductor/tracks",
         "conductor/tracks/caf\u00e9.md",
+        "moved.md",
     }
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("hook_repo", "expected"),
+    [("this", {".", "added.md"}), ("other", {".", "removed.md"})],
+)
+def test_tracked_paths_read_the_index_a_hook_of_this_repository_commits(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    hook_repo: str,
+    expected: set[str],
+) -> None:
+    for name in sorted(GIT_LOCATION_VARIABLES):
+        monkeypatch.delenv(name, raising=False)
+    for name in ("this", "other"):
+        repo = tmp_path / name
+        repo.mkdir()
+        git_output("init", "--quiet", "--template=", repo=repo)
+        (repo / "removed.md").touch()
+        (repo / "added.md").touch()
+        git_output("add", "removed.md", repo=repo)
+    # The hook's index drops one file, which stays on disk, and adds the other.
+    monkeypatch.chdir(tmp_path / hook_repo)
+    monkeypatch.setenv("GIT_INDEX_FILE", str(tmp_path / "next-index"))
+    git_output("add", "added.md", repo=tmp_path / hook_repo)
+    assert tracked_paths(tmp_path / "this") == expected
 
 
 @pytest.mark.unit
