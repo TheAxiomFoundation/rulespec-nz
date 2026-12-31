@@ -678,6 +678,7 @@ def test_registry_headings_name_the_folder_they_link() -> None:
         ("Track 10: State Ledger", "01_rust_core_arrow", "isn't numbered 10"),
         ("Track 3: Income tax", "nz_ingest_20260619", "isn't numbered 3"),
         ("Track 20: Ingest", "20260619_ingest", "isn't numbered 20"),
+        ("Track 619: Ingest", "20260619_ingest", "isn't numbered 619"),
         ("Track 41: New", "41_New-Track", None),
         ("Legacy Track: 41_New-Track", "41_New-Track", "links the numbered folder"),
         ("Track 2&#51;: Income", "23_income_interfaces", "must read 'Track <n>"),
