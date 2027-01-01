@@ -9,7 +9,7 @@ import subprocess
 from collections import Counter
 from functools import cache
 from html.parser import HTMLParser
-from itertools import groupby, pairwise
+from itertools import pairwise
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Literal, NamedTuple
 from urllib.parse import unquote, urlsplit
@@ -122,12 +122,11 @@ GFM_ONLY_HTML_BLOCK_RE = re.compile(
 )
 # GitHub turns a bare email address into a mailto: link.
 BARE_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-# GitHub turns a bare web address into a link, too, and puts http:// before www.
-# It links even "www." alone, but http(s):// only before a letter or digit. Checked
-# on 1 January 2027 against the "markdown" mode of its API, which renders files.
-# GitHub skips some hosts that hold an underscore; this reads them as links.
+# GitHub links a bare web address that starts like this, and even "www." alone.
+# Checked on 1 January 2027 against the "markdown" mode of its API, which renders
+# files. GitHub skips some hosts that hold an underscore; this doesn't.
 BARE_URL_RE = re.compile(
-    r"(?:(?<![a-z])https?://(?=[^\W_])|(?<![^\W_])www\.)[^\s<]*",
+    r"(?<![a-z])https?://(?=[^\W_])|(?<![^\W_])www\.",
     re.IGNORECASE,
 )
 # A browser keeps an encoded / or \ inside one path segment.
@@ -135,6 +134,8 @@ ENCODED_SEPARATOR_RE = re.compile(r"%(?:2f|5c)", re.IGNORECASE)
 CONTROL_CHARACTER_RE = re.compile(r"[\x00-\x1f\x7f]")
 # Paths that exist in a checkout but never in the Git tree GitHub serves.
 UNTRACKED_PATH_PARTS = frozenset({".git", "__pycache__"})
+# The ID that Git gives a tree with no files, in every SHA-1 repository.
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 # A Git hook sets these, and they would point git at another repository or index.
 GIT_LOCATION_VARIABLES = frozenset(
     {"GIT_COMMON_DIR", "GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"},
@@ -319,33 +320,7 @@ def _inline_links(token: Token) -> tuple[list[Link], list[Unparsed]]:
             unparsed += html_unparsed
         elif child.type == "text" and link_depth == 0:
             unparsed += _text_problems(child.content, line)
-    return links + _bare_urls(token), unparsed
-
-
-def _bare_urls(token: Token) -> list[Link]:
-    """Return each bare web address that GitHub links in an inline token."""
-    links: list[Link] = []
-    link_depth = 0
-    # GitHub reads an address across a backslash escape or an entity, which
-    # markdown-it puts in a token of its own.
-    for kind, group in groupby(
-        token.children or [],
-        key=lambda child: child.type.removesuffix("_special"),
-    ):
-        children = list(group)
-        if kind == "link_open":
-            link_depth += 1
-        elif kind == "link_close":
-            link_depth -= 1
-        elif kind == "text" and link_depth == 0:
-            offset = children[0].meta.get("offset", 0)
-            line = _first_line(token) + token.content.count("\n", 0, offset)
-            text = "".join(child.content for child in children)
-            links += [
-                Link(line, "bare URL", re.sub(r"(?i)^www\.", r"http://\g<0>", url))
-                for url in BARE_URL_RE.findall(text)
-            ]
-    return links
+    return links, unparsed
 
 
 def _definition_links(token: Token) -> tuple[list[Link], list[Unparsed]]:
@@ -360,8 +335,8 @@ def extract_links(markdown: str) -> tuple[list[Link], list[Unparsed]]:
 
     markdown-it-py reads every CommonMark link form: inline links with or
     without a title or ``<...>`` destination, reference-style links and their
-    definitions, autolinks, images, and the href or src of raw HTML. BARE_URL_RE
-    adds the bare web addresses that GitHub links.
+    definitions, autolinks, images, and the href or src of raw HTML. The result
+    leaves out a bare web address: GitHub links it, but it never names a path.
     """
     links: list[Link] = []
     unparsed = [
@@ -398,30 +373,33 @@ def git_output(*args: str, repo: Path = ROOT) -> bytes:
 def tracked_paths(repo: Path = ROOT) -> frozenset[str]:
     """Return each tracked file in this checkout and each folder that holds one.
 
-    This module checks the files on disk, tracks.md included. The repository's own
-    index only says which of them Git tracks, in the exact case GitHub uses, even
-    where the local filesystem ignores case. A file that is gone from disk doesn't
-    count, nor does a name that "git add --intent-to-add" only reserved.
+    A file counts if the index holds it, in its exact case, and it is a regular file
+    on disk that no symlink leads to. So a symlink never counts, nor does a file that
+    is gone from disk or only marked with "git add --intent-to-add".
 
-    In CI the files, the index and the commit are the same. Locally they can
-    differ, and this doesn't check what a commit will hold: not a version staged
-    apart from the file on disk, and not the temporary index that "git commit -a"
-    or "git commit <path>" gives a hook.
+    That is all this promises. It reads the repository's own index and the files on
+    disk, tracks.md included. In CI those match the commit. Locally they can differ
+    from what a commit will hold: a version can be staged apart from the file on
+    disk, and "git commit -a" or "git commit <path>" gives a hook another index.
 
     Paths are relative to ``repo``, which is itself ".".
     """
-    listed = git_output("ls-files", "-z", repo=repo)
-    # A: a reserved name. D: a file that is gone, or has a folder in its place.
-    uncounted = git_output(
-        "diff-files",
-        "--diff-filter=AD",
+    # Against the empty tree, this lists every file that a commit would hold.
+    listed = git_output(
+        "diff-index",
+        "--cached",
+        "--ita-invisible-in-index",
         "--name-only",
         "-z",
+        EMPTY_TREE,
         repo=repo,
     )
-    names = set(listed.decode("utf-8").split("\0"))
-    names -= set(uncounted.decode("utf-8").split("\0"))
-    files = [PurePosixPath(name) for name in names if name]
+    root = repo.resolve()
+    files = [
+        PurePosixPath(name)
+        for name in listed.decode("utf-8").split("\0")
+        if name and (root / name).is_file() and (root / name).resolve() == root / name
+    ]
     return frozenset(str(path) for file in files for path in (file, *file.parents))
 
 
@@ -466,20 +444,20 @@ def _path_problem(raw_path: str, repo: Path) -> str | None:
     if syntax_problem is not None:
         return syntax_problem
     # GitHub turns a path that climbs above the repository root into a broken
-    # URL, even if it climbs back in, so check the path before symlinks resolve.
+    # URL, even if it climbs back in.
     lexical = posixpath.normpath(posixpath.join(TRACKS_LINK_BASE_NAME, path))
-    resolved = (repo / TRACKS_LINK_BASE_NAME / path).resolve()
-    outside = not resolved.is_relative_to(repo.resolve())
-    if lexical.split("/", 1)[0] == ".." or outside:
-        return f"leaves the repository (it resolves to {resolved})"
+    if lexical.split("/", 1)[0] == "..":
+        return "leaves the repository"
     if UNTRACKED_PATH_PARTS.intersection(lexical.split("/")):
         return "names a path that Git never tracks"
-    if resolved == (repo / ARCHIVE_DIR.relative_to(ROOT)).resolve():
+    if lexical == ARCHIVE_DIR.relative_to(ROOT).as_posix():
         return "names the archive root; link one track directory inside it"
-    # A tracked symlink can point at nothing.
-    if lexical in tracked_paths(repo) and resolved.exists():
-        return None
-    return f"names {lexical!r}, which isn't tracked in this checkout (case matters)"
+    if lexical not in tracked_paths(repo):
+        return (
+            f"names {lexical!r}, which isn't a tracked file or folder in this checkout "
+            "(the case must match, and a symlink doesn't count)"
+        )
+    return None
 
 
 def tracks_sections() -> tuple[str, str]:
@@ -493,8 +471,8 @@ def track_registry(text: str | None = None) -> Registry:
     """Return the entries GitHub renders, skipping copies in raw HTML or code.
 
     An entry counts only if GitHub renders its heading as a heading and its
-    link as a link, and its three lines hold no other link. Any rendered track
-    heading outside an entry is stray.
+    link as a link, and its three lines hold no other link. A bare web address in
+    the heading is one. Any rendered track heading outside an entry is stray.
     `text` defaults to conductor/tracks.md.
     """
     if text is None:
@@ -507,6 +485,8 @@ def track_registry(text: str | None = None) -> Registry:
     tokens = _markdown_parser().parse(text)
     # Map each track heading's line to its rendered text, at any heading level.
     headings: dict[int, str] = {}
+    # The lines of the track headings that hold a bare web address.
+    headings_with_url: set[int] = set()
     # Lines in the paragraph that follows each track heading.
     paragraph_lines: dict[int, int] = {}
     for index, (opening, inline) in enumerate(pairwise(tokens)):
@@ -515,6 +495,8 @@ def track_registry(text: str | None = None) -> Registry:
             continue
         line = _first_line(opening)
         headings[line] = title
+        if BARE_URL_RE.search(_text_outside_code(inline)):
+            headings_with_url.add(line)
         following = tokens[index + 3] if index + 3 < len(tokens) else None
         if following is not None and following.type == "paragraph_open":
             assert following.map is not None
@@ -523,6 +505,7 @@ def track_registry(text: str | None = None) -> Registry:
         entry
         for entry in TRACK_ENTRY_RE.finditer(text)
         if (heading_line := _line_of(text, entry.start())) in headings
+        and heading_line not in headings_with_url
         and paragraph_lines.get(heading_line) == 2
         and (_line_of(text, entry.start("href")), entry.group("href")) in rendered_links
         and sum(links_on_line[heading_line + offset] for offset in range(3)) == 1
@@ -541,6 +524,14 @@ def _rendered_text(inline: Token) -> str:
         child.content
         for child in inline.children or []
         if child.type in {"text", "text_special", "code_inline"}
+    )
+
+
+def _text_outside_code(inline: Token) -> str:
+    """Return an inline token's text, with a space for anything else in it."""
+    return "".join(
+        child.content if child.type in {"text", "text_special"} else " "
+        for child in inline.children or []
     )
 
 
@@ -820,16 +811,6 @@ def test_registry_entry_holds_one_link_and_its_heading_text(
 
 
 @pytest.mark.unit
-def test_extract_links_reads_a_bare_address_outside_link_text_only() -> None:
-    links, unparsed = extract_links("[https://a.nz](https://b.nz)\nhttps://c.nz\n")
-    assert unparsed == []
-    assert links == [
-        Link(1, "Markdown link", "https://b.nz"),
-        Link(2, "bare URL", "https://c.nz"),
-    ]
-
-
-@pytest.mark.unit
 def test_every_archived_track_has_exactly_one_registry_entry() -> None:
     archived = sorted(child.name for child in ARCHIVE_DIR.iterdir() if child.is_dir())
     assert archived, "No track directories found in conductor/tracks/archive/"
@@ -886,8 +867,17 @@ def link_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
         "conductor/tracks/archive/03_income_tax_rates/plan.md",
         "conductor/tracks/caf\u00e9.md",
     )
-    deleted = ("conductor/deleted.md", "conductor/gone/page.md")
+    deleted = (
+        "conductor/deleted.md",
+        "conductor/gone/page.md",
+        "conductor/moved/page.md",
+        "conductor/replaced",
+    )
     intended = ("conductor/draft", "conductor/draft.md", "conductor/drafts/page.md")
+    symlinks = {
+        "conductor/broken.md": "missing/../roadmap.md",
+        "conductor/linked.md": "roadmap.md",
+    }
     untracked = (
         ".venv/pyvenv.cfg",
         "conductor/untracked.md",
@@ -899,17 +889,26 @@ def link_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
         path.write_text("same text\n", encoding="utf-8")
     (repo / ".gitignore").write_text(".venv/\n", encoding="utf-8")
     (repo / "empty").mkdir()
-    (repo / "conductor/broken.md").symlink_to("missing.md")
+    for name, target in symlinks.items():
+        (repo / name).symlink_to(target)
     # An empty template keeps a configured init template's files out.
     git_output("init", "--quiet", "--template=", repo=repo)
     # --force adds a name that a personal ignore file holds.
-    files = (".gitignore", "conductor/broken.md", *tracked, *deleted)
+    files = (".gitignore", *symlinks, *tracked, *deleted)
     git_output("add", "--force", *files, repo=repo)
     git_output("add", "--force", "--intent-to-add", *intended, repo=repo)
-    # The folders stay. Git could pair deleted.md with draft.md as a rename.
+    # Git reports nothing of a file that it's told to skip.
+    skipped = ("conductor/gone/page.md", "conductor/drafts/page.md")
+    git_output("update-index", "--skip-worktree", *skipped, repo=repo)
     for name in (*deleted, "conductor/draft", "conductor/drafts/page.md"):
         (repo / name).unlink()
     (repo / "conductor/draft").mkdir()
+    (repo / "conductor/replaced").mkdir()
+    # A symlink takes the place of a tracked folder and leads to the same file name.
+    (repo / "conductor/moved").rmdir()
+    (repo / "conductor/elsewhere").mkdir()
+    (repo / "conductor/elsewhere/page.md").touch()
+    (repo / "conductor/moved").symlink_to("elsewhere")
     # An edit that isn't staged leaves a file tracked.
     (repo / "README.md").write_text("edited\n", encoding="utf-8")
     return repo
@@ -924,26 +923,33 @@ def link_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
         ("./tracks/caf%C3%A9.md", None),
         ("../README.md#nz", None),
         ("../", None),
-        ("./ROADMAP.md", "names 'conductor/ROADMAP.md', which isn't tracked"),
+        ("./ROADMAP.md", "names 'conductor/ROADMAP.md', which isn't a tracked file"),
         ("../Conductor/roadmap.md", "names 'Conductor/roadmap.md', which isn't"),
         (
             "./tracks/archive/03_Income_Tax_Rates/",
             "names 'conductor/tracks/archive/03_Income_Tax_Rates', which isn't",
         ),
         # These are on disk everywhere, so only the index can refuse them.
-        ("./untracked.md", "names 'conductor/untracked.md', which isn't tracked"),
-        ("./draft.md", "names 'conductor/draft.md', which isn't tracked"),
-        ("../.venv/", "names '.venv', which isn't tracked"),
-        ("../.venv/pyvenv.cfg", "names '.venv/pyvenv.cfg', which isn't tracked"),
-        ("../empty/", "names 'empty', which isn't tracked"),
+        (
+            "./untracked.md",
+            "names 'conductor/untracked.md', which isn't a tracked file",
+        ),
+        ("./draft.md", "names 'conductor/draft.md', which isn't a tracked file"),
+        ("../.venv/", "names '.venv', which isn't a tracked file"),
+        ("../.venv/pyvenv.cfg", "names '.venv/pyvenv.cfg', which isn't a tracked file"),
+        ("../empty/", "names 'empty', which isn't a tracked file"),
         # The index holds these files, or is meant to, but this checkout lacks them.
-        ("./deleted.md", "names 'conductor/deleted.md', which isn't tracked"),
-        ("./gone/", "names 'conductor/gone', which isn't tracked"),
-        ("./draft/", "names 'conductor/draft', which isn't tracked"),
-        ("./drafts/", "names 'conductor/drafts', which isn't tracked"),
-        ("./broken.md", "names 'conductor/broken.md', which isn't tracked"),
+        ("./deleted.md", "names 'conductor/deleted.md', which isn't a tracked file"),
+        ("./replaced/", "names 'conductor/replaced', which isn't a tracked file"),
+        ("./gone/", "names 'conductor/gone', which isn't a tracked file"),
+        ("./draft/", "names 'conductor/draft', which isn't a tracked file"),
+        ("./drafts/", "names 'conductor/drafts', which isn't a tracked file"),
+        ("./broken.md", "names 'conductor/broken.md', which isn't a tracked file"),
+        ("./linked.md", "names 'conductor/linked.md', which isn't a tracked file"),
+        ("./moved/", "names 'conductor/moved', which isn't a tracked file"),
+        ("./moved/page.md", "names 'conductor/moved/page.md', which isn't a tracked"),
         ("../.git/", "names a path that Git never tracks"),
-        ("../.GIT/", "names '.GIT', which isn't tracked"),
+        ("../.GIT/", "names '.GIT', which isn't a tracked file"),
         ("../tests/__pycache__/", "names a path that Git never tracks"),
         ("./tracks/archive/", "names the archive root"),
         ("../../README.md", "leaves the repository"),
@@ -971,13 +977,15 @@ def test_link_report_gives_the_line_of_each_untracked_link(link_repo: Path) -> N
         "[wrong case](./ROADMAP.md)\n"
         "\n"
         "![ignored](../.venv/pyvenv.cfg)\n"
-        "See https://example.com/a, WWW.example.com/b. and (www.example.com).\n"
+        "See https://example.com/a, www.example.com/b or \\[https://example.com\\].\n"
     )
     assert link_report(text, link_repo) == [
         "  line 4: Markdown link './ROADMAP.md' names 'conductor/ROADMAP.md', which "
-        "isn't tracked in this checkout (case matters)",
+        "isn't a tracked file or folder in this checkout (the case must match, and a "
+        "symlink doesn't count)",
         "  line 6: image '../.venv/pyvenv.cfg' names '.venv/pyvenv.cfg', which isn't "
-        "tracked in this checkout (case matters)",
+        "a tracked file or folder in this checkout (the case must match, and a "
+        "symlink doesn't count)",
     ]
 
 
@@ -996,7 +1004,6 @@ def test_tracked_paths_read_only_the_named_repository(
         ".gitignore",
         "README.md",
         "conductor",
-        "conductor/broken.md",
         "conductor/roadmap.md",
         "conductor/tracks",
         "conductor/tracks/archive",
