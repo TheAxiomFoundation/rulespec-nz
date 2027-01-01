@@ -9,7 +9,7 @@ import subprocess
 from collections import Counter
 from functools import cache
 from html.parser import HTMLParser
-from itertools import pairwise
+from itertools import groupby, pairwise
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Literal, NamedTuple
 from urllib.parse import unquote, urlsplit
@@ -123,9 +123,11 @@ GFM_ONLY_HTML_BLOCK_RE = re.compile(
 # GitHub turns a bare email address into a mailto: link.
 BARE_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # GitHub turns a bare web address into a link, too, and puts http:// before www.
-# This reads a little more than GitHub does, such as a full stop after the address.
+# It links even "www." alone, but http(s):// only before a letter or digit. Checked
+# on 1 January 2027 against the "markdown" mode of its API, which renders files.
+# GitHub skips some hosts that hold an underscore; this reads them as links.
 BARE_URL_RE = re.compile(
-    r"(?<![^\W_])(?:(?:https?|ftp)://|www\.)[^\s<]+",
+    r"(?:(?<![a-z])https?://(?=[^\W_])|(?<![^\W_])www\.)[^\s<]*",
     re.IGNORECASE,
 )
 # A browser keeps an encoded / or \ inside one path segment.
@@ -316,12 +318,34 @@ def _inline_links(token: Token) -> tuple[list[Link], list[Unparsed]]:
             links += html_links
             unparsed += html_unparsed
         elif child.type == "text" and link_depth == 0:
+            unparsed += _text_problems(child.content, line)
+    return links + _bare_urls(token), unparsed
+
+
+def _bare_urls(token: Token) -> list[Link]:
+    """Return each bare web address that GitHub links in an inline token."""
+    links: list[Link] = []
+    link_depth = 0
+    # GitHub reads an address across a backslash escape or an entity, which
+    # markdown-it puts in a token of its own.
+    for kind, group in groupby(
+        token.children or [],
+        key=lambda child: child.type.removesuffix("_special"),
+    ):
+        children = list(group)
+        if kind == "link_open":
+            link_depth += 1
+        elif kind == "link_close":
+            link_depth -= 1
+        elif kind == "text" and link_depth == 0:
+            offset = children[0].meta.get("offset", 0)
+            line = _first_line(token) + token.content.count("\n", 0, offset)
+            text = "".join(child.content for child in children)
             links += [
                 Link(line, "bare URL", re.sub(r"(?i)^www\.", r"http://\g<0>", url))
-                for url in BARE_URL_RE.findall(child.content)
+                for url in BARE_URL_RE.findall(text)
             ]
-            unparsed += _text_problems(child.content, line)
-    return links, unparsed
+    return links
 
 
 def _definition_links(token: Token) -> tuple[list[Link], list[Unparsed]]:
@@ -376,8 +400,8 @@ def tracked_paths(repo: Path = ROOT) -> frozenset[str]:
 
     This module checks the files on disk, tracks.md included. The repository's own
     index only says which of them Git tracks, in the exact case GitHub uses, even
-    where the local filesystem ignores case. A file counts if it is on disk and in
-    the index, and "git add --intent-to-add" alone doesn't put it there.
+    where the local filesystem ignores case. A file that is gone from disk doesn't
+    count, nor does a name that "git add --intent-to-add" only reserved.
 
     In CI the files, the index and the commit are the same. Locally they can
     differ, and this doesn't check what a commit will hold: not a version staged
@@ -387,19 +411,17 @@ def tracked_paths(repo: Path = ROOT) -> frozenset[str]:
     Paths are relative to ``repo``, which is itself ".".
     """
     listed = git_output("ls-files", "-z", repo=repo)
-    # diff-files reports such a file as added; it reports nothing else that way.
-    intended = git_output(
+    # A: a reserved name. D: a file that is gone, or has a folder in its place.
+    uncounted = git_output(
         "diff-files",
-        "--diff-filter=A",
+        "--diff-filter=AD",
         "--name-only",
         "-z",
         repo=repo,
     )
     names = set(listed.decode("utf-8").split("\0"))
-    names -= set(intended.decode("utf-8").split("\0"))
-    files = [
-        PurePosixPath(name) for name in names if name and os.path.lexists(repo / name)
-    ]
+    names -= set(uncounted.decode("utf-8").split("\0"))
+    files = [PurePosixPath(name) for name in names if name]
     return frozenset(str(path) for file in files for path in (file, *file.parents))
 
 
@@ -454,9 +476,10 @@ def _path_problem(raw_path: str, repo: Path) -> str | None:
         return "names a path that Git never tracks"
     if resolved == (repo / ARCHIVE_DIR.relative_to(ROOT)).resolve():
         return "names the archive root; link one track directory inside it"
-    if lexical not in tracked_paths(repo):
-        return f"names {lexical!r}, which isn't tracked in this checkout (case matters)"
-    return None
+    # A tracked symlink can point at nothing.
+    if lexical in tracked_paths(repo) and resolved.exists():
+        return None
+    return f"names {lexical!r}, which isn't tracked in this checkout (case matters)"
 
 
 def tracks_sections() -> tuple[str, str]:
@@ -773,6 +796,12 @@ def test_heading_folder_report_catches_two_swapped_links() -> None:
         ("Track 5: C https://example.com/c", "", None),
         ("Track 5: C (www.example.com)", "", None),
         ("Track 5: C", " https://example.com", None),
+        (r"Track 5: C https\://example.com", "", None),
+        ("Track 5: C www&#46;example.com", "", None),
+        ('Track 5: C "www."', "", None),
+        ('Track 5: C "https://"', "", 'Track 5: C "https://"'),
+        ("Track 5: C https://\u2026", "", "Track 5: C https://\u2026"),
+        ("Track 5: C ftp://example.com", "", "Track 5: C ftp://example.com"),
         ("Track 5: `https://example.com`", "", "Track 5: `https://example.com`"),
     ],
 )
@@ -788,6 +817,16 @@ def test_registry_entry_holds_one_link_and_its_heading_text(
         [] if title is None else [title]
     )
     assert len(registry.stray_headings) == (title is None)
+
+
+@pytest.mark.unit
+def test_extract_links_reads_a_bare_address_outside_link_text_only() -> None:
+    links, unparsed = extract_links("[https://a.nz](https://b.nz)\nhttps://c.nz\n")
+    assert unparsed == []
+    assert links == [
+        Link(1, "Markdown link", "https://b.nz"),
+        Link(2, "bare URL", "https://c.nz"),
+    ]
 
 
 @pytest.mark.unit
@@ -848,7 +887,7 @@ def link_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
         "conductor/tracks/caf\u00e9.md",
     )
     deleted = ("conductor/deleted.md", "conductor/gone/page.md")
-    intended = ("conductor/draft.md", "conductor/drafts/page.md")
+    intended = ("conductor/draft", "conductor/draft.md", "conductor/drafts/page.md")
     untracked = (
         ".venv/pyvenv.cfg",
         "conductor/untracked.md",
@@ -860,13 +899,17 @@ def link_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
         path.write_text("same text\n", encoding="utf-8")
     (repo / ".gitignore").write_text(".venv/\n", encoding="utf-8")
     (repo / "empty").mkdir()
+    (repo / "conductor/broken.md").symlink_to("missing.md")
     # An empty template keeps a configured init template's files out.
     git_output("init", "--quiet", "--template=", repo=repo)
-    git_output("add", ".gitignore", *tracked, *deleted, repo=repo)
-    git_output("add", "--intent-to-add", *intended, repo=repo)
+    # --force adds a name that a personal ignore file holds.
+    files = (".gitignore", "conductor/broken.md", *tracked, *deleted)
+    git_output("add", "--force", *files, repo=repo)
+    git_output("add", "--force", "--intent-to-add", *intended, repo=repo)
     # The folders stay. Git could pair deleted.md with draft.md as a rename.
-    for name in (*deleted, "conductor/drafts/page.md"):
+    for name in (*deleted, "conductor/draft", "conductor/drafts/page.md"):
         (repo / name).unlink()
+    (repo / "conductor/draft").mkdir()
     # An edit that isn't staged leaves a file tracked.
     (repo / "README.md").write_text("edited\n", encoding="utf-8")
     return repo
@@ -896,7 +939,9 @@ def link_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
         # The index holds these files, or is meant to, but this checkout lacks them.
         ("./deleted.md", "names 'conductor/deleted.md', which isn't tracked"),
         ("./gone/", "names 'conductor/gone', which isn't tracked"),
+        ("./draft/", "names 'conductor/draft', which isn't tracked"),
         ("./drafts/", "names 'conductor/drafts', which isn't tracked"),
+        ("./broken.md", "names 'conductor/broken.md', which isn't tracked"),
         ("../.git/", "names a path that Git never tracks"),
         ("../.GIT/", "names '.GIT', which isn't tracked"),
         ("../tests/__pycache__/", "names a path that Git never tracks"),
@@ -951,6 +996,7 @@ def test_tracked_paths_read_only_the_named_repository(
         ".gitignore",
         "README.md",
         "conductor",
+        "conductor/broken.md",
         "conductor/roadmap.md",
         "conductor/tracks",
         "conductor/tracks/archive",
